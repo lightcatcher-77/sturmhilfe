@@ -1059,14 +1059,27 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
       (D.standalone ? '<button class="btn" data-act="home">Fertig</button>' : '<button class="btn" data-act="next">Weiter</button>') + '</div>';
   };
 
+  function curMsg(key) { return (DB[key] || (key === 'fmsg' ? FALL_MSG : DEFAULT_MSG)) + (typeof msgCtx === 'function' && msgCtx() ? '\n\n' + msgCtx() : ''); }
+  // Echte Links (kein Skript), damit iOS sie als Tipp des Nutzers öffnet. Der Text steckt im Link und wird beim Tippen zusätzlich kopiert.
+  function lnk(key, label, base) {
+    return '<a class="btn small" data-link="1" data-key="' + key + '" data-base="' + esc(base) + '" href="' + esc(base + encodeURIComponent(curMsg(key))) + '" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none;width:auto">' + label + '</a>';
+  }
+  function refreshLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-link]'), function (a) { a.href = a.getAttribute('data-base') + encodeURIComponent(curMsg(a.getAttribute('data-key'))); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-link]'); if (!a) return;
+    var ts = document.getElementById('toast'), txt = curMsg(a.getAttribute('data-key'));
+    try { navigator.clipboard.writeText(txt).then(function () { if (ts) ts.textContent = 'Nachricht kopiert. Falls sich nichts öffnet, einfügen.'; }, function () {}); } catch (err) {}
+  });
   function msgBox(key) {
     key = key || 'msg';
     return '<textarea id="msg" data-key="' + key + '" style="min-height:130px" aria-label="Nachricht an Rechenschaftspartner">' + esc(DB[key] || (key === 'fmsg' ? FALL_MSG : DEFAULT_MSG)) + '</textarea>' +
       '<div class="row" style="align-items:center;flex-wrap:wrap">' +
       (navigator.share ? '<button class="btn small" data-act="share" style="width:auto">Teilen</button>' : '') +
-      '<button class="btn small" data-act="sms" style="width:auto">Nachrichten</button>' +
-      '<button class="btn small" data-act="wa" style="width:auto">WhatsApp</button>' +
-      '<button class="btn small" data-act="sc" style="width:auto">Kurzbefehl</button>' +
+      lnk(key, 'Nachrichten', 'sms:&body=') +
+      lnk(key, 'WhatsApp', 'https://wa.me/?text=') +
+      lnk(key, 'Kurzbefehl', 'shortcuts://run-shortcut?name=' + encodeURIComponent('Bescheid geben') + '&input=text&text=') +
       '<button class="link muted" data-act="copy">Nachricht kopieren</button><span class="toast" id="toast" role="status"></span></div>';
   }
   S.flag = function () {
@@ -1219,7 +1232,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
     var zn = document.getElementById('znote');
     if (zn) zn.addEventListener('input', function () { Z.note = zn.value; });
     var m = document.getElementById('msg');
-    if (m) m.addEventListener('input', function () { DB[m.getAttribute('data-key') || 'msg'] = m.value; save(); });
+    if (m) m.addEventListener('input', function () { DB[m.getAttribute('data-key') || 'msg'] = m.value; save(); refreshLinks(); });
   }
 
   var ACT = {
@@ -1263,20 +1276,6 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
       try {
         navigator.share({ text: t.value }).catch(function (e) { if (!e || e.name !== 'AbortError') ACT.copy(); });
       } catch (e) { ACT.copy(); }
-    },
-    sms: function () { ACT.openMsg('sms:&body=', 'sms:&body='); },
-    sc: function () { ACT.openMsg('shortcuts://run-shortcut?name=' + encodeURIComponent('Bescheid geben') + '&input=text&text=', 'shortcuts://run-shortcut?name=' + encodeURIComponent('Bescheid geben') + '&input=text&text='); },
-    wa: function () { ACT.openMsg('https://wa.me/?text=', 'whatsapp://send?text='); },
-    fullMsg: function () { return document.getElementById('msg').value + (typeof msgCtx === 'function' && msgCtx() ? '\n\n' + msgCtx() : ''); },
-    // Erst kopieren (klappt immer), dann die App öffnen: echter Link-Klick, danach ein Versuch über ein verstecktes Frame mit dem App-Schema.
-    openMsg: function (base, scheme) {
-      var ts = document.getElementById('toast'), txt = ACT.fullMsg(), q = encodeURIComponent(txt);
-      try { navigator.clipboard.writeText(txt).then(function () { ts.textContent = 'Nachricht kopiert. Falls die App nicht aufgeht, öffne sie und füge ein.'; }, function () { ts.textContent = 'Falls die App nicht aufgeht, kopiere die Nachricht.'; }); } catch (e) { ts.textContent = 'Falls die App nicht aufgeht, kopiere die Nachricht.'; }
-      try { var a = document.createElement('a'); a.href = base + q; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
-      setTimeout(function () {
-        if (document.visibilityState !== 'visible') return;
-        try { var f = document.createElement('iframe'); f.style.display = 'none'; f.src = scheme + q; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 2000); } catch (e) {}
-      }, 500);
     },
     copy: function () {
       var t = document.getElementById('msg'), ts = document.getElementById('toast');

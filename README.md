@@ -1,4 +1,4 @@
-# Sturmhilfe
+# Sturmbrecher
 
 Web-App für den Akutmoment bei einem Urge. Ablauf in drei Phasen (Erkennen, Verbinden, Antworten), gebaut aus dem Cheat Sheet in Obsidian (`Memory/Innere Arbeit/Cheat Sheet.md`) und dem Aufbau der Urge-Surfing-App aus der Bildschirmaufnahme.
 

@@ -1,4 +1,4 @@
-<title>Sturmhilfe Ablauf</title>
+<title>Sturmbrecher Ablauf</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@ h1 { font-size: 26px; font-weight: 600; margin: 0; letter-spacing: -.01em; text-
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Sturmhilfe Ablauf</h1>
+      <h1>Sturmbrecher Ablauf</h1>
       <p class="sub">Alle Screens der App in der Reihenfolge, wie sie jetzt laufen. Tippe auf einen Schritt, um ihn zu ändern, zu verschieben oder zu löschen. Mit dem + zwischen zwei Karten fügst du einen Schritt ein.</p>
     </div>
     <div class="tools">
@@ -325,7 +325,7 @@ h1 { font-size: 26px; font-weight: 600; margin: 0; letter-spacing: -.01em; text-
     resetArmed = false; b.textContent = 'Auf App-Stand zurücksetzen'; state.lanes = defaults(); state.sel = null; changed();
   });
   $('copy').addEventListener('click', function () {
-    var md = '# Sturmhilfe Ablauf\n\n' + state.lanes.map(function (ln) {
+    var md = '# Sturmbrecher Ablauf\n\n' + state.lanes.map(function (ln) {
       return '## ' + ln.title + '\n' + (ln.note ? ln.note + '\n' : '') + '\n' + ln.steps.map(function (s, i) {
         return (i + 1) + '. **' + s.name + '**' + (s.phase ? ' (' + s.phase + ')' : '') + ' [' + KINDS[s.kind] + ']\n   ' + s.desc + (s.btn ? '\n   Button: ' + s.btn : '') + (s.tag ? '\n   ' + s.tag : '');
       }).join('\n');

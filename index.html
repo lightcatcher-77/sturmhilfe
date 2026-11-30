@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 </head>
 <body>
-<title>Sturmhilfe</title>
+<title>Sturmbrecher</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,7 +384,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
   }
   function wpMarkdown() {
     var run = (DB.why.match(/`+/g) || []).reduce(function (a, b) { return Math.max(a, b.length); }, 2), f = new Array(run + 2).join('`');
-    return 'Wird von der Sturmhilfe-App gelesen und geschrieben. Änderungen hier erscheinen in der App, Änderungen in der App erscheinen hier.\n\n## Mein Warum\n\n' + f + 'plain text\n' + DB.why + '\n' + f + '\n\n## Mein Plan\n\n' +
+    return 'Wird von der Sturmbrecher-App gelesen und geschrieben. Änderungen hier erscheinen in der App, Änderungen in der App erscheinen hier.\n\n## Mein Warum\n\n' + f + 'plain text\n' + DB.why + '\n' + f + '\n\n## Mein Plan\n\n' +
       DB.plan.map(function (x) { return '- ' + x.replace(/([\\*_`\[\]<>~$|{}^])/g, '\\$1'); }).join('\n');
   }
   function wpPush() {

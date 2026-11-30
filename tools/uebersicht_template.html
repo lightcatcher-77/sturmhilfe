@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Recovery Zone Übersicht</title>
+<title>Daniels Recovery Zone</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--tx:#1f2430;--mu:#6b7080;--ok:#2f8f5b;--bad:#c4473a;--line:#e4e0d6}
 @media(prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2028;--tx:#e8e9ee;--mu:#9296a5;--ok:#4cc084;--bad:#e5685b;--line:#2b2f3a}}
@@ -19,6 +19,7 @@ h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px;color:var(--m
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .row:last-child{border:0}.row span:last-child{color:var(--mu);white-space:nowrap}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bad)}
+.grid .miss{background:transparent;color:var(--mu);border:1.5px dashed var(--line)}
 .grid .today{background:transparent;color:var(--tx);border:2px solid var(--tx);font-weight:700}
 details.zi summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.zi summary::-webkit-details-marker{display:none}
@@ -27,11 +28,11 @@ details.zi[open] summary::after{content:"–"}
 .zi h3{font-size:16px;margin:0 0 2px}.zi h3 span{font-weight:400;color:var(--mu);font-size:13px}.zi .sub2{color:var(--mu);font-size:13px;margin:0 0 6px}.zi ul{margin:0 0 14px;padding:0;list-style:none}.zi li{font-size:14px;padding:4px 0;color:var(--mu)}.zi li b{display:block;color:var(--tx)}
 .foot{font-size:12px;color:var(--mu);margin-top:18px}
 </style></head><body><main>
-<h1>Recovery Zone</h1>
+<h1>Daniels Recovery Zone</h1>
 <div class="sub" id="sub"></div>
 <div class="card"><div class="kpis" id="kpis"></div></div>
 <div class="card"><h2>Verlauf</h2><div class="grid" id="grid"></div>
-<div class="foot">Grün = sauberer Tag (alle vier 🟠-Punkte geschafft). Rot = Rückfalltag (mindestens ein ❌ in 🟠). Der Tag mit dem dicken Rahmen ist heute und noch offen.</div></div>
+<div class="foot">Grün = sauberer Tag (alle vier 🟠-Punkte geschafft). Rot = Rückfalltag (mindestens ein ❌ in 🟠). Gestrichelt = kein Eintrag. Der Tag mit dem dicken Rahmen ist heute und noch offen.</div></div>
 <details class="card zi"><summary>Erklärung der Zonen und Punkte</summary>
 <p style="margin:12px 0;font-size:14px;color:var(--mu)">Jeder Punkt steht pro Tag auf ✅ Geschafft, ❌ Rückschlag oder Offen. Bei 🟠 und 🟡 heißt ✅: es ist nicht passiert. Bei 🟢 heißt ✅: ich habe es getan.</p>
 <h3>🟠 Enthaltsamkeit <span>4 Punkte</span></h3><p class="sub2">Die Kernzone. Ein ❌ hier macht den Tag zum Rückfalltag.</p>
@@ -43,7 +44,7 @@ details.zi[open] summary::after{content:"–"}
 <div class="foot" style="margin-top:0">Die Tagesquote ist die Summe der geschafften Punkte geteilt durch 11. Ein Tag gilt als sauber, wenn alle vier 🟠-Punkte geschafft sind. Ein Rückfalltag ist ein Tag mit mindestens einem ❌ in der 🟠-Zone.</div></details>
 <div class="card"><h2>Rückschläge pro Bereich</h2><div id="zonen"></div></div>
 <div class="card"><h2>Häufigste Lügen</h2><div id="lies"></div></div>
-<div class="foot">Momentaufnahme, kein Live-Stand. Der heutige Tag (28.11.) ist noch offen und zählt nicht mit.</div>
+<div class="foot">Momentaufnahme, kein Live-Stand. Der heutige Tag ist noch offen und zählt nicht mit.</div>
 </main>
 <script>
 var D=__DATA__;
@@ -62,7 +63,9 @@ var g=document.getElementById("grid"),h="";
 ["Mo","Di","Mi","Do","Fr","Sa","So"].forEach(function(n){h+='<div class="hd">'+n+'</div>'});
 var first=new Date(days[0]+"T12:00:00"),off=(first.getDay()+6)%7;
 for(var j=0;j<off;j++)h+='<div class="none"></div>';
-days.forEach(function(d){h+='<div class="'+(bad(d)?'bad':'')+'">'+parseInt(d.slice(8),10)+'</div>'});
+for(var dt=new Date(days[0]+"T12:00:00"),end=new Date(D.stand+"T12:00:00");dt<end;dt.setDate(dt.getDate()+1)){var iso=dt.toISOString().slice(0,10);
+ if(D.tage[iso])h+='<div class="'+(bad(iso)?'bad':'')+'">'+dt.getDate()+'</div>';
+ else h+='<div class="miss" title="kein Eintrag">'+dt.getDate()+'</div>';}
 h+='<div class="today" title="heute, noch offen">'+parseInt(D.stand.slice(8),10)+'</div>';
 g.innerHTML=h;
 var ZE={Bilder:"🟠",Edging:"🟠",Pornografie:"🟠",Masturbation:"🟠","Lüstern":"🟡",Scrollen:"🟡",Fantasien:"🟡","Chaos in mir":"🟡","Zeit mit Gott":"🟢",Lesen:"🟢","Zeit draußen":"🟢"};

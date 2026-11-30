@@ -19,4 +19,4 @@ Web-App für den Akutmoment bei einem Urge. Ablauf in drei Phasen (Erkennen, Ver
 - Wenn ich gefallen bin: Scham, Christus, Rechenschaft, Mitgefühl
 
 ## Übersichtsseite für den Rechenschaftspartner
-- `u/0b2fd134a6c639ab/index.html`: Momentaufnahme (noindex), erzeugt mit `tools/build_uebersicht.py` aus `tools/uebersicht_template.html` und zwei Notion-Abfragen (Ansichten „Verlauf“ und „Wie oft pro Gedanke“). Ablauf: Notion lesen, beide Ergebnisse als JSON speichern, Skript ausführen, nach `main` pushen. Eine tägliche geplante Aufgabe macht das um 03:00 Uhr.
+- `u/0b2fd134a6c639ab/index.html`: Momentaufnahme (noindex), erzeugt mit `tools/build_uebersicht.py` aus `tools/uebersicht_template.html` und zwei Notion-Abfragen (Ansichten „Verlauf“ und „Wie oft pro Gedanke“). Ablauf: `python3 tools/fetch_notion.py ORDNER` liest beide Datenbanken direkt per Notion-API (Zugangsschlüssel nur als Netzwerk-Secret der Umgebung, nicht im Repo), dann `python3 tools/build_uebersicht.py ORDNER/tage.json ORDNER/gedanken.json`, dann nach `main` pushen. Eine tägliche geplante Aufgabe macht das um 03:00 Uhr.

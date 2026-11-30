@@ -60,7 +60,7 @@ def main():
             n = 0
         if name and n:
             gedanken.append([name, n])
-    gedanken.sort(key=lambda x: -x[1])
+    gedanken.sort(key=lambda x: (-x[1], x[0]))
 
     data = {"stand": today, "tage": dict(sorted(tage.items())),
             "urges": dict(sorted(urges.items())), "gedanken": gedanken[:TOP_GEDANKEN]}

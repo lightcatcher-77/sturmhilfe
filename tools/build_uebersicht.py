@@ -42,6 +42,8 @@ def main():
         d = r.get("date:Datum:start")
         if not d or d >= today:
             continue
+        if not any(("✅" in str(r.get(i, "")) or "❌" in str(r.get(i, ""))) for i in ITEMS):
+            continue  # Tag nie ausgefüllt, zählt nicht als sauber
         tage[d] = [i for i in ITEMS if "❌" in str(r.get(i, ""))]
         n = len(re.findall(r"Urge ausgehalten", str(r.get("Notiz", ""))))
         if n:

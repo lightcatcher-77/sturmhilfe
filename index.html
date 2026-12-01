@@ -224,6 +224,12 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
 .dots { display: flex; gap: 8px; justify-content: center; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .dots i.on { background: var(--warm); }
+/* Grundlagen: ausklappbare Abschnitte */
+details.more { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; }
+details.more summary { cursor: pointer; padding: 14px 0; font-weight: 600; min-height: 44px; }
+details.more[open] summary { color: var(--accent); }
+details.more > div { display: grid; gap: 10px; padding: 0 0 16px; color: var(--muted); }
+details.more b { color: var(--fg); font-weight: 600; }
 
 /* Verlauf */
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -298,6 +304,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
     DB.log = log;
     var bb = (DB.bubbles || []).slice(); (rem.bubbles || []).forEach(function (x) { if (bb.indexOf(x) < 0) bb.push(x); }); DB.bubbles = bb;
     var ll = (DB.lies || []).slice(); (rem.lies || []).forEach(function (x) { if (ll.indexOf(x) < 0) ll.push(x); }); DB.lies = ll;
+    DB.introSeen = DB.introSeen || rem.introSeen;
     DB.truths = Object.assign({}, rem.truths || {}, DB.truths || {});
     DB.genTruths = Object.assign({}, rem.genTruths || {}, DB.genTruths || {});
     var ms = (DB.miss || []).slice(); (rem.miss || []).forEach(function (x) { if (ms.indexOf(x) < 0) ms.push(x); }); DB.miss = ms;
@@ -571,7 +578,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
   var D = {};           // Daten dieses Durchlaufs
   var stack = [];       // Verlauf für Zurück
   var timer = null, wake = null;
-  var cur = 'home';
+  var cur = DB.introSeen ? 'home' : 'intro';
   var $v = document.getElementById('view');
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -608,7 +615,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
     }
     document.getElementById('phases').innerHTML = h;
     document.getElementById('back').hidden = (cur === 'home' || cur === 'end' || cur === 'fallend' || cur === 'breath' || !stack.length);
-    document.getElementById('close').hidden = (cur === 'home' || cur === 'end' || cur === 'fallend');
+    document.getElementById('close').hidden = (cur === 'home' || cur === 'end' || cur === 'fallend' || cur === 'intro');
   }
 
   /* ---------- Screens ---------- */
@@ -665,7 +672,41 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
       '<div class="seg"><button class="btn ghost small" data-go="fall" style="width:100%">Ich bin gefallen</button><button class="btn ghost small" data-go="hist" style="width:100%">Verlauf' + (n ? ' (' + n + ')' : '') + '</button></div>' +
       '<button class="btn ghost small" data-go="zone" style="width:100%">Recovery Zone eintragen</button>' +
       '<div class="seg"><button class="btn ghost small" data-act="whyHome" style="width:100%">Mein Warum</button><button class="btn ghost small" data-act="planHome" style="width:100%">Mein Plan</button></div>' +
+      '<button class="link" data-go="res">Grundlagen verstehen</button>' +
       '</div>';
+  };
+
+  /* ---------- Einführung (nur beim ersten Start, später unter Grundlagen) ---------- */
+  var INTRO = [
+    ['Willkommen', 'Der Sturm geht vorbei.', 'Diese App begleitet dich durch den Moment, in dem ein starkes Verlangen kommt. Nicht mit Willenskraft, sondern mit einem festen Ablauf in drei Schritten: Erkennen, Verbinden, Antworten.'],
+    ['Dein Nervensystem', 'Zwei Schutzmodi.', 'Wenn es zu viel wird, schaltet der Körper in einen Schutzmodus. Lust ist oft ein Versuch, aus diesem Zustand herauszukommen. Darum fragt die App dich: Aus welchem Zustand kommt das Verlangen gerade? Die Antwort bestimmt die nächsten Schritte.'],
+    ['Dorsal', 'Rückzug und Abschalten.', 'Du fühlst dich schwer, leer, müde oder taub. Du ziehst dich zurück und willst niemanden sehen. Der Körper läuft auf Sparflamme. Hier hilft es, behutsam wieder in Gang zu kommen: atmen, beten, sanfte Bewegung im Tageslicht, den Raum wahrnehmen, Menschen suchen.'],
+    ['Fight Mode', 'Unter Strom.', 'Du bist angespannt, gestresst, gereizt oder wütend. Der Körper ist auf Kampf oder Flucht gestellt und sucht ein Ventil. Hier hilft es, die Energie herauszulassen: atmen, laut aussprechen, was dich stresst, beten, dich schnell bewegen.'],
+    ['Das Ziel', 'Zurück in Sicherheit.', 'Das Gegenüber zu beiden Modi ist der ventrale Zustand: ruhig, wach und verbunden mit Gott und Menschen. Dorthin führen die Schritte. Du musst den Modus nicht perfekt treffen, wähle einfach, was eher passt. Diese Einführung findest du jederzeit unter „Grundlagen verstehen“.']
+  ];
+  S.intro = function () {
+    var i = D.ix || 0, t = INTRO[i], last = i === INTRO.length - 1;
+    return '<div class="stack" style="align-content:start;padding-top:28px"><p class="kicker">' + t[0] + '</p><h1>' + t[1] + '</h1><p class="lead">' + t[2] + '</p>' +
+      '<div class="dots" style="justify-content:flex-start">' + INTRO.map(function (_, j) { return '<i class="' + (j <= i ? 'on' : '') + '"></i>'; }).join('') + '</div></div>' +
+      '<div class="grow"></div><div class="foot">' +
+      (last ? '<button class="btn" data-act="introDone">Los geht’s</button>' : '<button class="btn" data-act="introNext">Weiter</button><button class="link muted" data-act="introDone">Überspringen</button>') + '</div>';
+  };
+
+  /* ---------- Grundlagen: das Konzept hinter der App ---------- */
+  var RES = [
+    ['So funktioniert die App', ['Ein starkes Verlangen fühlt sich an, als müsste man sofort etwas tun. Die App gibt dir stattdessen einen festen Ablauf, damit du in dem Moment nicht nachdenken musst.', '<b>Erkennen:</b> Wie stark ist es, wo bist du, was passiert gerade in deinem Körper, und aus welchem Zustand kommt es?', '<b>Verbinden:</b> Den Körper beruhigen, die Welle aushalten und dich neu verbinden, mit Gott, mit einem Menschen, mit der Wahrheit und mit deinem Warum.', '<b>Antworten:</b> Einen nächsten Schritt aus deinem Plan wählen und jemandem Bescheid geben.']],
+    ['Dorsal, Fight Mode und ventral', ['Das Bild stammt aus der Polyvagal-Theorie (Stephen Porges). Sie beschreibt drei Grundzustände des Nervensystems. Es ist ein Modell, keine Diagnose, aber es hilft, den eigenen Zustand zu benennen.', '<b>Ventral:</b> Sicherheit und Verbindung. Du bist ruhig, wach, kannst zuhören und Nähe zulassen.', '<b>Fight Mode:</b> Mobilisierung. Herz und Atem werden schneller, du stehst unter Strom, bist gestresst oder wütend. Hilfreich ist alles, was die Energie abbaut: aussprechen, schnelle Bewegung.', '<b>Dorsal:</b> Abschalten. Alles wird schwer, leer und taub, du ziehst dich zurück. Hilfreich ist alles, was dich sanft zurückholt: Licht, ruhige Bewegung, Sinne, Menschen.', 'In beiden Schutzmodi kann Lust wie ein schneller Ausweg wirken. Sie bringt dich aber nicht zurück in den ventralen Zustand, sondern meist tiefer in Leere und Scham.']],
+    ['Die drei Sätze', ['„Mein System ist im Überlebensmodus.“ Du benennst, was passiert, statt dich darin zu verlieren.', '„Es ist normal, in dieses Schutzmuster zu verfallen.“ Du nimmst dir die Scham, denn dein Körper tut, wofür er gebaut ist.', '„Möge ich fähig sein, meine ventrale Energie zu aktivieren.“ Du richtest dich auf das Ziel aus: zurück in Sicherheit und Verbindung.']],
+    ['Biochemie statt Charakterfehler', ['Wenn das Verlangen kommt, ist das Belohnungssystem aktiv und der präfrontale Kortex, der für Abwägen und Planen zuständig ist, arbeitet schlechter. Deshalb fühlt sich Nachdenken so schwer an.', 'Nachgeben hebt das Dopamin kurz an. Danach fällt es tiefer als vorher, und das Gehirn will mehr. Der Gegenspieler Dynorphin sorgt für das unangenehme Ziehen danach.', 'Darum setzt die App auf einen Ablauf statt auf Willenskraft.']],
+    ['Sehen, Wollen, Nehmen', ['Jakobus 1,15 beschreibt, wie aus Begierde Schritt für Schritt Sünde wird. Im Alltag sieht das oft so aus: Erst <b>sieht</b> man etwas, dann <b>will</b> man es, dann <b>nimmt</b> man es.', 'Je früher du eingreifst, desto leichter ist es. Beim Sehen ist es nur ein Bild, beim Nehmen hat das Verlangen schon viel Kontrolle. Aber auch dann kannst du noch stoppen.']],
+    ['Die Welle reiten', ['Ein Urge steigt an, erreicht einen Höhepunkt und fällt wieder ab, auch wenn du nichts tust. Diese Idee heißt Urge Surfing.', 'Du kämpfst nicht dagegen an und verdrängst nichts. Du beobachtest die Empfindungen im Körper, bis sie nachlassen. Meist ist die stärkste Welle nach 20 bis 30 Minuten vorbei.']],
+    ['Neu verbinden', ['<b>Zu einem geliebten Menschen:</b> Wer an jemanden denkt, den er liebt, fragt sich, wer er für diesen Menschen sein will. Das richtet das Herz neu aus.', '<b>Zum Kreuz:</b> Nach Franz von Sales kann man eine Versuchung entmachten, indem man sich gedanklich zu Christus wendet. Die Versuchung wird so zum Anlass für einen Akt der Liebe.', '<b>Lügen erkennen:</b> Im Sturm erzählt das Gehirn Dinge wie „Nur einmal“. Die App stellt jeder Lüge eine Wahrheit gegenüber.']],
+    ['Wenn ich gefallen bin', ['Die größte Gefahr nach einem Rückfall ist die Scham, weil sie dich verstecken lässt. Christus wendet sich nicht ab.', 'Sag jemandem Bescheid, schau ohne Verurteilung, was davor los war, und sprich mit dir so, wie du mit einem Freund sprechen würdest.']]
+  ];
+  S.res = function () {
+    return '<div class="stack"><p class="kicker">Grundlagen</p><h2>Das Konzept hinter der App.</h2>' +
+      RES.map(function (r) { return '<details class="more"><summary>' + r[0] + '</summary><div>' + r[1].map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></details>'; }).join('') +
+      '</div><div class="grow"></div><div class="foot"><button class="btn" data-act="introAgain">Einführung noch einmal ansehen</button><button class="btn ghost" data-act="home">Zurück</button></div>';
   };
 
   S.strength = function () {
@@ -714,6 +755,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
       '<p style="margin-top:10px;font-weight:600">Aus welchem Zustand kommt die Lust?</p>' +
       '<button class="choice' + (D.mode === 'dorsal' ? ' sel' : '') + '" data-pmode="dorsal"><b>Dorsal</b><span>Rückzug, schwer, leer, abgeschaltet</span></button>' +
       '<button class="choice' + (D.mode === 'fight' ? ' sel' : '') + '" data-pmode="fight"><b>Fight Mode</b><span>Unter Strom, gestresst, Druck, Wut</span></button>' +
+      '<details class="more"><summary>Unsicher? Kurz erklärt</summary><div><p><b>Dorsal</b> heißt: Der Körper schaltet ab. Du fühlst dich schwer, leer oder taub und ziehst dich zurück.</p><p><b>Fight Mode</b> heißt: Der Körper ist auf Kampf gestellt. Du bist angespannt, gestresst oder wütend.</p><p>Wähle, was eher passt. Beides ist in Ordnung.</p></div></details>' +
       '<p style="margin-top:10px;font-weight:600">Was hat den Urge ausgelöst?</p>' + trigBox() +
       '<p style="margin-top:10px;font-weight:600">Welche Lügen erzählt dir dein Gehirn gerade?</p>' + liesBox() +
       '<p style="margin-top:10px;font-weight:600">Was fehlt dir gerade?</p>' + missBox() +
@@ -1219,6 +1261,9 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
 
   var ACT = {
     start: function () { D = {}; stack = []; cur = 'home'; go('strength'); },
+    introNext: function () { D.ix = (D.ix || 0) + 1; render(); window.scrollTo(0, 0); },
+    introDone: function () { DB.introSeen = 1; save(); home(); },
+    introAgain: function () { D = {}; go('intro'); },
     next: function () { if (cur === 'place') commitPlace(); next(); },
     home: home,
     whyHome: function () { D = { standalone: true }; go('why'); },

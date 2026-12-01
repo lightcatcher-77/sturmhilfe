@@ -276,7 +276,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
 (function () {
   var K = 'sturmhilfe.v1';
   var DEFAULT_MSG = 'Ich habe gerade einen starken Urge. Ich bleibe dran und habe dir Bescheid gesagt. Bitte bete für mich 🙏🏼';
-  var FALL_MSG = 'Ich bin gefallen. Ich verstecke mich nicht und sage dir deshalb Bescheid. Bitte bete für mich und frag später nach, wie es mir geht.';
+  var FALL_MSG = 'Ich bin gefallen. Ich verstecke mich nicht und sage dir deshalb Bescheid. Bitte bete für mich 🙏🏼';
   var DB = { why: '', plan: ['Stille Zeit', 'Spazieren gehen, Tageslicht', 'Einen Freund anrufen'], log: [], msg: DEFAULT_MSG, fmsg: FALL_MSG, places: [], bubbles: ['Sicherheit bieten'], trig: [], miss: [], lies: [], truths: {}, cbi: ['', '', '', ''] };
   try { var raw = localStorage.getItem(K); if (raw) DB = Object.assign(DB, JSON.parse(raw)); } catch (e) {}
   function save() { DB.ts = Date.now(); try { localStorage.setItem(K, JSON.stringify(DB)); } catch (e) {} cloudSave(); }
@@ -1060,15 +1060,16 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
   };
 
   // Auslöser und aktueller Mangel gehen mit der Nachricht an den Rechenschaftspartner mit.
-  function msgCtx() {
+  function msgCtx(key) {
     var l = [];
+    if (key === 'fmsg' && (D.fp || []).length) l.push('Gefallen bei: ' + D.fp.join(', '));
     if ((D.trig || []).length) l.push('Auslöser: ' + D.trig.join(', '));
     if ((D.miss || []).length) l.push('Was mir gerade fehlt: ' + D.miss.join(', '));
     return l.join('\n');
   }
   function msgBox(key) {
     key = key || 'msg';
-    var ctx = msgCtx();
+    var ctx = msgCtx(key);
     return '<textarea id="msg" data-key="' + key + '" style="min-height:130px" aria-label="Nachricht an Rechenschaftspartner">' + esc(DB[key] || (key === 'fmsg' ? FALL_MSG : DEFAULT_MSG)) + '</textarea>' +
       (ctx ? '<p class="note" style="white-space:pre-line;margin:0">Wird mitgeschickt:\n' + esc(ctx) + '</p>' : '') +
       '<div class="row" style="align-items:center"><button class="btn small" data-act="copy">Nachricht kopieren</button><span class="toast" id="toast" role="status"></span></div>';
@@ -1265,7 +1266,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
     copy: function () {
       var t = document.getElementById('msg'), ts = document.getElementById('toast');
       function ok() { ts.textContent = 'Kopiert.'; }
-      var full = t.value + (msgCtx() ? '\n\n' + msgCtx() : '');
+      var cx = msgCtx(t.getAttribute('data-key')), full = t.value + (cx ? '\n\n' + cx : '');
       try { navigator.clipboard.writeText(full).then(ok, function () { t.select(); ts.textContent = 'Text markiert, jetzt kopieren.'; }); } catch (e) { t.select(); ts.textContent = 'Text markiert, jetzt kopieren.'; }
     },
     finish: function () {

@@ -36,7 +36,29 @@ Das geht, über die offizielle Notion-API (`api.notion.com`) statt über Claude.
 **Empfehlung:** Zuerst die App ohne Notion auf das iPhone bringen, dann Variante A für dich nachrüsten. Variante B erst angehen, wenn die App wirklich an andere gehen soll.
 
 ## Claude trotzdem zwischenschalten
-Das geht, über die offizielle Claude-API (`api.anthropic.com/v1/messages`) statt über `claude.use('sample')`. Die App braucht dafür nur eine einzige Stelle: Heute ruft `trGen(lie)` die Fähigkeit `sample` auf. Diese Stelle wird gegen einen Aufruf über die JS-Brücke getauscht, der Prompt aus `trGen` bleibt. `trBox`, `trSave`, `DB.genTruths` und `nSetTruth` (Wahrheit nach Notion) bleiben unverändert. Ohne Netz oder ohne Schlüssel fällt die App wie heute auf `LIE_TRUTHS` und eigene Eingabe zurück.
+Das geht auf zwei Wegen: kostenlos über die Claude-App und einen Kurzbefehl (Variante 0) oder über die offizielle Claude-API (`api.anthropic.com/v1/messages`, Varianten A und B) statt über `claude.use('sample')`. Die App braucht dafür nur eine einzige Stelle: Heute ruft `trGen(lie)` die Fähigkeit `sample` auf. Diese Stelle wird gegen einen Aufruf über die JS-Brücke getauscht, der Prompt aus `trGen` bleibt. `trBox`, `trSave`, `DB.genTruths` und `nSetTruth` (Wahrheit nach Notion) bleiben unverändert. Ohne Netz oder ohne Schlüssel fällt die App wie heute auf `LIE_TRUTHS` und eigene Eingabe zurück.
+
+**Variante 0: kostenlos über die Claude-App und einen Kurzbefehl (wenig Fingertipps)**
+Statt der API nutzt die App deine Claude-App auf dem iPhone, also dein bestehendes Konto. Es fallen keine API-Kosten an, die Anfragen zählen aber zu den Nutzungsgrenzen deines Abos.
+
+So funktioniert es:
+- Einmal einrichten: In der Kurzbefehle-App einen Kurzbefehl „Sturmbrecher Wahrheit“ anlegen. Er besteht aus einer Aktion: „Ask Claude“ mit der Kurzbefehl-Eingabe als Text. Die Claude-App bietet diese Aktion an (ab iOS 18).
+- In Sturmbrecher: Ein Knopf „Wahrheit von Claude“ baut den fertigen Prompt (Lüge, Zustand, Auslöser, wie heute in `trGen`) und ruft den Kurzbefehl auf: `shortcuts://x-callback-url/run-shortcut?name=Sturmbrecher%20Wahrheit&input=text&text=<Prompt>&x-success=sturmbrecher://wahrheit`.
+- Der Kurzbefehl fragt Claude und gibt die Antwort über `x-success` direkt an Sturmbrecher zurück. Die Hülle fängt `sturmbrecher://wahrheit?result=…` ab und füllt das Feld in `trBox`. Ab da läuft alles wie heute: Wahrheit lesen, bearbeiten, speichern, nach Notion.
+
+Fingertipps:
+- Mit der iOS-Hülle (eigenes URL-Schema): 1 Tipp auf „Wahrheit von Claude“, dann warten, die App springt mit der Wahrheit zurück. Danach wie heute „Speichern“. Beim ersten Lauf fragt iOS einmal, ob der Kurzbefehl Sturmbrecher öffnen darf.
+- Ohne Hülle (Live-Artefakt oder Webseite im Safari): Ein Rücksprung mit Daten geht dort nicht. Der Kurzbefehl kopiert die Antwort in die Zwischenablage und öffnet die Seite wieder, dann 1 Tipp auf „Einfügen“. Insgesamt etwa 2 bis 3 Tipps, weil iOS beim Einfügen um Erlaubnis fragt.
+- Zum Vergleich, ganz von Hand (Prompt kopieren, Claude-App öffnen, einfügen, senden, Antwort kopieren, zurück, einfügen): etwa 7 Tipps.
+
+Was ich geprüft habe und was offen ist:
+- Die Aktion „Ask Claude“ und das Verketten in Kurzbefehlen beschreibt Anthropic in der Hilfe („Using Claude App Intents, Shortcuts, and Widgets on iOS“). Dort steht, dass man Antworten weiterverarbeiten kann. Ausdrücklich steht nicht da, dass die Antwort als Text-Ausgabe kommt. Das muss einmal auf dem iPhone ausprobiert werden, bevor man baut (5 Minuten, ohne Code).
+- „Ask Claude“ nutzt das Standard-Modell der Claude-App, ein Modell kann man nicht wählen. Nutzungsgrenzen gelten wie im Chat.
+- Ein Link, der die Claude-App mit vorausgefülltem Prompt öffnet, ist nur für Claude Code dokumentiert (`claude://code/new?q=…`, braucht Claude-Code-Zugang, füllt nur vor, sendet nicht, kein Rücksprung). Für normale Chats ist kein Link mit vorausgefülltem Prompt dokumentiert. Darauf würde ich nicht bauen, der Kurzbefehl ist der bessere Weg.
+- Das x-callback-url-Verfahren der Kurzbefehle-App ist von Apple dokumentiert. `shortcuts://` nutzt die App heute schon, in der Hülle müssen diese Links nur nach außen geöffnet werden (siehe unten).
+- Datenschutz: Die Lüge geht an Claude wie bei einem normalen Chat in deinem Konto. Es landet ein neuer Chat in deinem Claude-Verlauf, sofern die Aktion Chats speichert (ebenfalls beim Test prüfen).
+- Für andere Nutzer geht das genauso, jeder mit eigener Claude-App und eigenem Kurzbefehl. Die App kann den Kurzbefehl als iCloud-Link zum Hinzufügen anbieten. Ohne Claude-App fällt der Knopf weg.
+- Aufwand: klein, etwa ein halber Arbeitstag in der Hülle (Knopf, URL-Schema, Rücksprung). Kein Server, kein Schlüssel.
 
 **Variante A: nur für dich (eigener API-Schlüssel)**
 - In der Claude Console (console.anthropic.com) ein Konto anlegen, Guthaben aufladen und einen API-Schlüssel erzeugen. Das ist getrennt vom Claude-Abo, die API wird nach Verbrauch abgerechnet.
@@ -62,7 +84,7 @@ Das geht, über die offizielle Claude-API (`api.anthropic.com/v1/messages`) stat
 - Die Texte der Lügen gehen an Anthropic. Das ist persönlich (Gedanken in schwachen Momenten). Für dich allein ist das eine bewusste Entscheidung, bei Weitergabe braucht es einen klaren Hinweis vor dem ersten Aufruf, eine Einwilligung, eine Datenschutzerklärung und ehrliche App-Store-Angaben („Nutzerinhalte werden zur Verarbeitung übermittelt“).
 - Die Funktion bleibt freiwillig und abschaltbar. Die App funktioniert ohne sie vollständig.
 
-**Empfehlung:** Variante A für dich zusammen mit Notion Variante A bauen, mit Haiku 5.5 und einem Monatslimit von z. B. 5 $. Variante B erst, wenn die App an andere geht, dann ein gemeinsamer Server für Claude und Notion.
+**Empfehlung:** Zuerst Variante 0 (kostenlos, ein Tipp mit der Hülle). Vorher einmal auf dem iPhone testen, ob „Ask Claude“ die Antwort an den nächsten Schritt weitergibt. Variante A (eigener API-Schlüssel, Haiku 5.5, Monatslimit z. B. 5 $) nur, wenn dir der Weg über die Claude-App zu langsam ist oder ein festes Modell wichtig wird, dann zusammen mit Notion Variante A. Variante B erst, wenn die App an andere geht und Variante 0 dort nicht reicht, dann ein gemeinsamer Server für Claude und Notion.
 
 ## Daten lokal
 - Heute: `localStorage` unter dem Schlüssel `sturmhilfe.v1` (nicht ändern). In einer `WKWebView` mit `WKWebsiteDataStore.default()` bleibt das erhalten.

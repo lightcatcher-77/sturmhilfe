@@ -9,7 +9,7 @@ Eine schlanke native Hülle (SwiftUI mit `WKWebView`), die `index.html` aus dem 
 Die App nutzt im Claude-Artefakt `window.claude.use(...)` für Konto-Speicher, Notion und Claude (Wahrheiten erzeugen). In einer eigenen iOS-App gibt es das nicht. Der Code prüft das schon (`if (window.claude && claude.use)`), die App läuft also ohne. Konkret fehlen dann:
 - Konto-Sicherung (`db`/`user`): ersetzt durch lokale Daten, später iCloud.
 - Notion: Recovery Zone, Verlauf aus Notion, Ereignisse, Lügen aus der Gedanken-Statistik. Die Lügen fallen auf `LIE_TRUTHS` zurück.
-- Wahrheiten von Claude (`sample`): neue Lügen bekommen keine automatische Wahrheit, man schreibt sie selbst.
+- Wahrheiten von Claude (`sample`): neue Lügen bekommen erst einmal keine automatische Wahrheit, man schreibt sie selbst. Wie Claude trotzdem eingebunden werden kann, steht unten unter „Claude trotzdem zwischenschalten“.
 
 Offene Entscheidung: Notion-Knöpfe (z. B. „Recovery Zone eintragen“) in der iOS-App ausblenden oder vorerst lassen.
 
@@ -34,6 +34,35 @@ Das geht, über die offizielle Notion-API (`api.notion.com`) statt über Claude.
 - Änderungen an der Notion-API oder an deinen Datenbank-Spalten können die Verbindung brechen. Die App sollte Fehler zeigen und lokal weiterarbeiten, so wie heute schon.
 
 **Empfehlung:** Zuerst die App ohne Notion auf das iPhone bringen, dann Variante A für dich nachrüsten. Variante B erst angehen, wenn die App wirklich an andere gehen soll.
+
+## Claude trotzdem zwischenschalten
+Das geht, über die offizielle Claude-API (`api.anthropic.com/v1/messages`) statt über `claude.use('sample')`. Die App braucht dafür nur eine einzige Stelle: Heute ruft `trGen(lie)` die Fähigkeit `sample` auf. Diese Stelle wird gegen einen Aufruf über die JS-Brücke getauscht, der Prompt aus `trGen` bleibt. `trBox`, `trSave`, `DB.genTruths` und `nSetTruth` (Wahrheit nach Notion) bleiben unverändert. Ohne Netz oder ohne Schlüssel fällt die App wie heute auf `LIE_TRUTHS` und eigene Eingabe zurück.
+
+**Variante A: nur für dich (eigener API-Schlüssel)**
+- In der Claude Console (console.anthropic.com) ein Konto anlegen, Guthaben aufladen und einen API-Schlüssel erzeugen. Das ist getrennt vom Claude-Abo, die API wird nach Verbrauch abgerechnet.
+- Den Schlüssel einmal in der App eintragen. Er liegt im iOS-Schlüsselbund (Keychain), nie in `localStorage`, nie im Code und nie im Repo.
+- Der Aufruf läuft im nativen Teil (`URLSession`), nicht per `fetch` aus der `WKWebView`. So kommt der Schlüssel nie in den JavaScript-Teil.
+- In der Console ein monatliches Ausgabenlimit setzen, dann kann ein Fehler nie teuer werden.
+- Aufwand: klein, etwa ein halber bis ganzer Arbeitstag. Teilt sich die Brücke und die Schlüsselbund-Logik mit Notion Variante A, beides zusammen ist günstiger als einzeln.
+
+**Kosten (Preisliste Stand November 2026, vor dem Bau nochmal prüfen)**
+- Eine Wahrheit braucht grob 300 bis 500 Eingabe-Tokens (Prompt plus Lüge) und 100 bis 200 Ausgabe-Tokens.
+- Claude Haiku 5.5 (0,10 $ je Million Eingabe-Tokens, 0,50 $ je Million Ausgabe-Tokens): etwa 0,01 Cent pro Wahrheit, also rund 1 $ für 10.000 Wahrheiten. Für kurze, warme Sätze reicht das meist.
+- Claude Sonnet 5.5 (2 $ / 10 $): etwa 0,2 bis 0,3 Cent pro Wahrheit, also rund 25 Cent für 100 Wahrheiten. Sinnvoll, wenn die Haiku-Texte zu flach wirken.
+- Bei einer Person, die ab und zu eine neue Lüge anlegt, liegen die Kosten praktisch bei null. Vorschlag: mit Haiku starten, ein paar echte Lügen testen und nur wechseln, wenn die Qualität nicht passt.
+
+**Variante B: für andere Nutzer (eigener kleiner Server)**
+- Ein API-Schlüssel darf nie in eine App, die man weitergibt. Aus einer App-Datei lässt er sich auslesen, und dann zahlt man für fremde Nutzung.
+- Stattdessen ein kleiner Server (z. B. eine Serverless-Funktion), der den Schlüssel hält. Die App schickt nur die Lüge, der Server ruft Claude auf und gibt die Wahrheit zurück. Der Server legt Prompt und Modell fest, damit er nicht als freier Chat missbraucht werden kann.
+- Schutz: Begrenzung pro Gerät (z. B. 20 Wahrheiten am Tag), Apple App Attest, damit nur die echte App den Server erreicht, und ein hartes Monatslimit in der Console.
+- Wenn Notion Variante B kommt, kann derselbe Server beides übernehmen (Notion-Login und Claude). Dann gibt es nur einen Server zu betreiben.
+- Aufwand: etwa zwei bis vier Arbeitstage samt Server, Limits und App Attest, dazu laufender Betrieb. Die Claude-Kosten trägst dann du, oder es braucht ein Abo-Modell in der App.
+
+**Datenschutz**
+- Die Texte der Lügen gehen an Anthropic. Das ist persönlich (Gedanken in schwachen Momenten). Für dich allein ist das eine bewusste Entscheidung, bei Weitergabe braucht es einen klaren Hinweis vor dem ersten Aufruf, eine Einwilligung, eine Datenschutzerklärung und ehrliche App-Store-Angaben („Nutzerinhalte werden zur Verarbeitung übermittelt“).
+- Die Funktion bleibt freiwillig und abschaltbar. Die App funktioniert ohne sie vollständig.
+
+**Empfehlung:** Variante A für dich zusammen mit Notion Variante A bauen, mit Haiku 5.5 und einem Monatslimit von z. B. 5 $. Variante B erst, wenn die App an andere geht, dann ein gemeinsamer Server für Claude und Notion.
 
 ## Daten lokal
 - Heute: `localStorage` unter dem Schlüssel `sturmhilfe.v1` (nicht ändern). In einer `WKWebView` mit `WKWebsiteDataStore.default()` bleibt das erhalten.

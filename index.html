@@ -103,6 +103,7 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
 .sentence { font-family: var(--display); font-style: italic; font-size: 21px; line-height: 1.3; padding: 12px 0; border-top: 1px solid var(--line); }
 .sentence:last-child { border-bottom: 1px solid var(--line); }
 .verse { font-family: var(--display); font-size: 26px; line-height: 1.3; }
+.dep { font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.35; text-align: center; margin: 12px 0 0; color: var(--muted); }
 .tag { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--warm); }
 
 /* Sehen Wollen Nehmen */
@@ -124,12 +125,6 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
 .sea { position: relative; height: 150px; overflow: hidden; border-radius: 16px; background: var(--surface2); isolation: isolate; transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(#fff, #000); }
 .sea i { position: absolute; left: -20%; right: -20%; bottom: 0; height: 70%; border-radius: 50% 50% 0 0 / 30px 30px 0 0; background: linear-gradient(#58c4a6, #2f8f78); opacity: .6; animation: swell 10s ease-in-out infinite; }
 .sea i + i { opacity: .9; height: 55%; animation-duration: 13s; animation-direction: reverse; }
-.homewave { flex: 1; min-height: 90px; position: relative; overflow: hidden; margin: 8px calc(50% - 50vw) 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%); mask-image: linear-gradient(to bottom, transparent, #000 35%); }
-.homewave svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; animation: drift 14s linear infinite; }
-.homewave svg:nth-child(2) { animation-duration: 20s; animation-direction: reverse; height: 80%; }
-.homewave svg:nth-child(3) { animation-duration: 28s; height: 60%; }
-@keyframes drift { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .homewave svg { animation: none; } }
 @keyframes swell { 0%, 100% { transform: translateY(55%); } 50% { transform: translateY(8%); } }
 @media (prefers-reduced-motion: reduce) { .sea i { animation: none; } }
 /* alter Timer */
@@ -206,12 +201,14 @@ input[type=text] { width: 100%; background: var(--surface); color: var(--fg); bo
   .chem .line { stroke-dashoffset: 0; } .chem .tick, .chem .tlbl { opacity: 1; } .chem .crave { opacity: .18; } .chem .dot { display: none; } .chem-rows p { opacity: 1; }
 }
 
-/* Blasen */
-.bubbles { display: flex; flex-wrap: wrap; gap: 12px 10px; justify-content: center; padding: 14px 0 4px; min-height: 190px; align-content: flex-start; }
-.bub { border: 1px solid #2bc6c0; background: rgba(43, 198, 192, .16); color: var(--fg); border-radius: 999px; padding: 12px 18px; min-height: 44px; max-width: 100%; text-align: center; animation: bob var(--d, 5s) ease-in-out var(--dl, 0s) infinite alternate; }
-.bub.sel { background: #2bc6c0; color: #05302f; border-color: #2bc6c0; font-weight: 600; box-shadow: 0 0 18px rgba(43, 198, 192, .45); }
-@keyframes bob { 0% { transform: translate(0, 0); } 50% { transform: translate(calc(var(--dx, 8px) * .4), calc(var(--dy, -16px) * 1.1)); } 100% { transform: translate(var(--dx, 8px), var(--dy, -16px)); } }
-@media (prefers-reduced-motion: reduce) { .bub { animation: none; } }
+/* Vorschläge */
+.sugs { display: grid; gap: 10px; }
+.sug { display: grid; gap: 2px; }
+.sug b { font-weight: 600; }
+.sug span { color: var(--muted); font-size: 15px; }
+/* Blasen (treiben frei per Skript) */
+.bubbles { position: relative; width: 100%; height: 260px; margin: 14px 0 4px; }
+.bub { position: absolute; left: 0; top: 0; border: 1px solid #2bc6c0; background: #2bc6c0; color: #05302f; font-weight: 600; box-shadow: 0 0 18px rgba(43, 198, 192, .45); border-radius: 999px; padding: 12px 18px; min-height: 44px; max-width: 100%; text-align: center; will-change: transform; }
 /* Kreuz */
 .csteps { display: grid; gap: 22px; width: 100%; }
 .cstep { opacity: 0; transform: translateY(10px); animation: cfade 1.4s ease forwards; }
@@ -256,6 +253,7 @@ details.more b { color: var(--fg); font-weight: 600; }
 .week i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
 .week i.good { background: var(--accent); }
 .week i.hard { background: var(--warm); }
+.week i.fall { background: #e5484d; }
 .zhead { display: flex; justify-content: space-between; align-items: center; }
 .zhead .link { padding: 4px 8px; min-height: 36px; }
 .zrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -281,8 +279,8 @@ details.more b { color: var(--fg); font-weight: 600; }
 <script>
 (function () {
   var K = 'sturmhilfe.v1';
-  var DEFAULT_MSG = 'Ich habe gerade einen starken Urge. Ich bleibe dran und habe dir Bescheid gesagt. Bitte bete für mich und frag später nach, wie es mir geht.';
-  var FALL_MSG = 'Ich bin gefallen. Ich verstecke mich nicht und sage dir deshalb Bescheid. Bitte bete für mich und frag später nach, wie es mir geht.';
+  var DEFAULT_MSG = 'Ich habe gerade einen starken Urge. Ich bleibe dran und habe dir Bescheid gesagt. Bitte bete für mich 🙏🏼';
+  var FALL_MSG = 'Ich bin gefallen. Ich verstecke mich nicht und sage dir deshalb Bescheid. Bitte bete für mich 🙏🏼';
   var DB = { why: '', plan: ['Stille Zeit', 'Spazieren gehen, Tageslicht', 'Einen Freund anrufen'], log: [], msg: DEFAULT_MSG, fmsg: FALL_MSG, places: [], bubbles: ['Sicherheit bieten'], trig: [], miss: [], lies: [], truths: {}, cbi: ['', '', '', ''] };
   try { var raw = localStorage.getItem(K); if (raw) DB = Object.assign(DB, JSON.parse(raw)); } catch (e) {}
   function save() { DB.ts = Date.now(); try { localStorage.setItem(K, JSON.stringify(DB)); } catch (e) {} cloudSave(); }
@@ -330,7 +328,9 @@ details.more b { color: var(--fg); font-weight: 600; }
   /* ---------- Notion (Meine Recovery Zone) ---------- */
   var N = { ds: 'collection://1080de9a-5751-46bd-ae0b-c1087d8047b9', mcp: null, note: '' };
   var ZONE = ['Bilder', 'Edging', 'Pornografie', 'Masturbation', 'Lüstern', 'Scrollen', 'Fantasien', 'Chaos in mir', 'Zeit mit Gott', 'Lesen', 'Zeit draußen'];
-  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  // Tageswechsel um 5 Uhr: bis 5 Uhr morgens zählt noch der Vortag.
+  function dayISO(t) { var d = new Date((t === undefined ? Date.now() : t) - 5 * 3600000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function todayISO() { return dayISO(); }
   // Liefert den Ergebnis-Inhalt eines Notion-Aufrufs als Objekt, egal ob payload, structuredContent oder Text.
   function nData(r) {
     var p = r && (r.payload !== undefined ? r.payload : r.structuredContent);
@@ -362,7 +362,15 @@ details.more b { color: var(--fg); font-weight: 600; }
   }
   function nFresh() { NV.p = null; }
   function nToday(iso) {
-    return nView().then(function (rows) { var d = iso || todayISO(); return rows.filter(function (r) { return r['date:Datum:start'] === d; })[0] || null; });
+    var d = iso || todayISO();
+    return nView().then(function (rows) {
+      var hit = rows.filter(function (r) { return r['date:Datum:start'] === d; })[0];
+      if (hit) return hit;
+      // Nicht in der Ansicht (z. B. Zwischenspeicher, Zeitzone, Ansichtsfilter): direkt nach dem Datum fragen.
+      nFresh();
+      return N.mcp.callTool('Notion', 'notion-query-data-sources', { data: { mode: 'rows', data_source_url: N.ds, filter: { type: 'group', operator: 'and', filters: [{ type: 'property', property: 'Datum', propertyType: 'date', operator: 'date_is', value: { type: 'exact', value: d } }] }, limit: 5 } }, { cache: false })
+        .then(function (r) { var p = nData(r); return ((p && p.results) || []).filter(function (x) { return x['date:Datum:start'] === d; })[0] || null; });
+    });
   }
   // Hängt eine Zeile an das Feld "Notiz" der heutigen Zeile an.
   function nLog(line) {
@@ -425,7 +433,9 @@ details.more b { color: var(--fg); font-weight: 600; }
           var ok = 0, bad = 0;
           ZONE.forEach(function (k) { if (/✅/.test(row[k] || '')) ok++; else if (/❌/.test(row[k] || '')) bad++; });
           var fall = ZONES[0][1].some(function (k) { return /❌/.test(row[k] || ''); });
-          return { date: row['date:Datum:start'], tag: row['Tag'], note: (row['Notiz'] || '').trim(), ok: ok, bad: bad, fall: fall };
+          var risk = ZONES[0][1].concat(ZONES[1][1]).filter(function (k) { return /❌/.test(row[k] || ''); }).length;
+          var care = ZONES[2][1].filter(function (k) { return /✅/.test(row[k] || ''); }).length;
+          return { date: row['date:Datum:start'], tag: row['Tag'], note: (row['Notiz'] || '').trim(), ok: ok, bad: bad, fall: fall, risk: risk, care: care };
         });
         if (cur === 'hist' || cur === 'home') render();
       }, function (e) { N.histErr = nErr(e); if (cur === 'hist' || cur === 'home') render(); });
@@ -439,8 +449,15 @@ details.more b { color: var(--fg); font-weight: 600; }
   function isoLocal(d) { var o = -d.getTimezoneOffset(), sg = o >= 0 ? '+' : '-'; o = Math.abs(o); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00' + sg + pad(Math.floor(o / 60)) + ':' + pad(o % 60); }
   function dayPart(h) { return h < 5 ? 'Nacht (0-5)' : h < 11 ? 'Morgen (5-11)' : h < 14 ? 'Mittag (11-14)' : h < 18 ? 'Nachmittag (14-18)' : h < 22 ? 'Abend (18-22)' : 'Spät (22-24)'; }
   function clean(x) { return String(x).replace(/[,\n]+/g, ' ').trim().slice(0, 90); }
-  function evProps(held) {
-    var d = new Date(), q = {
+  function evTimeProps(held, t) {
+    var d = new Date(t);
+    return { 'Ereignis': (held ? 'Urge ausgehalten ' : 'Rückfall ') + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()), 'date:Zeitpunkt:start': isoLocal(d), 'date:Zeitpunkt:is_datetime': 1, 'Wochentag': WD[d.getDay()], 'Tageszeit': dayPart(d.getHours()), 'Uhrzeit': pad(d.getHours()) + ':' + pad(d.getMinutes()) };
+  }
+  function evNid(it, r) {
+    try { var pp = nData(r), pg = pp && pp.pages && pp.pages[0], ref = pg && (pg.url || pg.id); if (ref && it.t) { var le = DB.log.filter(function (x) { return x.t === it.t; })[0]; if (le) le.nid = ref; } } catch (e) {}
+  }
+  function evProps(held, t) {
+    var d = new Date(t || Date.now()), q = {
       'Ereignis': (held ? 'Urge ausgehalten ' : 'Rückfall ') + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
       'Ausgang': held ? 'Ausgehalten' : 'Gefallen',
       'date:Zeitpunkt:start': isoLocal(d), 'date:Zeitpunkt:is_datetime': 1,
@@ -491,20 +508,28 @@ details.more b { color: var(--fg); font-weight: 600; }
   }
   // Ereignisse werden erst gemerkt und dann gesendet, damit nichts verloren geht, wenn Notion gerade nicht antwortet.
   var evBusy = false;
-  function nEvent(held) { DB.pend = (DB.pend || []).concat([{ p: evProps(held), n: 0 }]); save(); flushEv(); }
+  function nEvent(held, t) { DB.pend = (DB.pend || []).concat([{ p: evProps(held, t), n: 0, t: t }]); save(); flushEv(); }
   function flushEv() {
+    // Früher endgültig fehlgeschlagene Einträge beim nächsten Verbinden erneut versuchen.
+    if (N.mcp && !N.reTried && (DB.failed || []).length) { N.reTried = true; DB.pend = (DB.pend || []).concat(DB.failed.map(function (x) { x.n = 0; return x; })); DB.failed = []; save(); }
+    // Einträge ohne Inhalt (alte oder defekte Form) würden die Warteschlange für immer blockieren: verwerfen.
+    DB.pend = (DB.pend || []).filter(function (x) { return x && x.p && typeof x.p === 'object'; });
     if (!N.mcp || evBusy || !(DB.pend || []).length) return;
     evBusy = true;
     var it = DB.pend[0];
-    nEnsureOpts(it.p).then(null, function () {}).then(function () {
+    // Hängt Notion länger als 60 Sekunden, wird der Versuch abgebrochen und später erneut gestartet, statt ewig zu warten.
+    var lim = new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, 60000); });
+    Promise.race([Promise.resolve().then(function () { return nEnsureOpts(it.p); }).then(null, function () {}).then(function () {
       return N.mcp.callTool('Notion', 'notion-create-pages', { parent: { type: 'data_source_id', data_source_id: EV_DS }, pages: [{ properties: it.p }] }, { cache: false });
-    }).then(function () { DB.pend.shift(); N.evErr = ''; save(); evBusy = false; if (cur === 'home' || cur === 'end') render(); flushEv(); },
+    }), lim]).then(function (r) { evNid(it, r); DB.pend.shift(); N.evErr = ''; save(); evBusy = false; if (cur === 'home' || cur === 'end' || cur === 'fallend') render(); flushEv(); },
       function (e) {
-        evBusy = false; N.evErr = nErr(e); it.n = (it.n || 0) + 1;
+        evBusy = false; N.evErr = e && e.code === 'timeout' ? 'Notion hat nicht rechtzeitig geantwortet.' : nErr(e); it.n = (it.n || 0) + 1; it.err = N.evErr;
         if (it.n >= 3) { DB.failed = (DB.failed || []).concat([it]); DB.pend.shift(); }
-        save(); if (cur === 'home' || cur === 'end') render();
+        save(); if (cur === 'home' || cur === 'end' || cur === 'fallend') render();
+        if ((DB.pend || []).length) setTimeout(flushEv, 8000);
       });
   }
+  function evRetry() { N.reTried = false; N.evErr = ''; flushEv(); if (cur === 'home' || cur === 'end' || cur === 'fallend') render(); }
   // Setzt die gewählten Punkte der Zone Enthaltsamkeit in der heutigen Zeile auf Rückschlag.
   function nMarkFall(items) {
     if (!N.mcp || !items.length) return;
@@ -517,7 +542,13 @@ details.more b { color: var(--fg); font-weight: 600; }
     }).then(function () { N.markNote = 'In der Recovery Zone von heute als Rückschlag eingetragen: ' + items.join(', ') + '.'; nFresh(); nLoadHist(); if (cur === 'home') render(); },
       function (e) { N.markNote = e && e.code === 'no_row' ? 'Für heute gibt es in der Recovery Zone keine Zeile, daher wurde dort nichts als Rückschlag eingetragen.' : 'In der Recovery Zone konnte nichts eingetragen werden. ' + nErr(e); if (cur === 'home') render(); });
   }
-  function evStatus() { return N.evErr && (DB.pend || []).length ? '<p class="note" role="status">Ein Eintrag konnte noch nicht nach Notion geschrieben werden. ' + esc(N.evErr) + ' Es wird beim nächsten Öffnen erneut versucht.</p>' : ''; }
+  // Zeigt, solange ein Ereignis noch nicht in Notion steht, einen Hinweis (nicht schließen), und bei endgültigem Scheitern den Grund mit Knopf zum erneuten Senden.
+  function evStatus() {
+    var p = (DB.pend || []).length, f = (DB.failed || []).length, out = '';
+    if (p) out += '<p class="note" role="status">' + (p === 1 ? 'Ein Eintrag wird' : p + ' Einträge werden') + ' noch nach Notion geschrieben. Bitte schließe die App erst, wenn dieser Hinweis verschwunden ist.' + (N.evErr ? ' Letzter Fehler: ' + esc(N.evErr) : '') + '</p>';
+    if (f) out += '<div class="card stack"><p class="note" role="status">' + (f === 1 ? 'Ein Eintrag konnte' : f + ' Einträge konnten') + ' nicht nach Notion geschrieben werden' + (DB.failed[f - 1].err ? ': ' + esc(DB.failed[f - 1].err) : '.') + '</p><button class="btn ghost small" data-act="evRetry" style="width:auto">Erneut senden</button></div>';
+    return out;
+  }
   var S = {};
   /* ---------- Recovery Zone eintragen ---------- */
   var ZONES = [
@@ -572,8 +603,52 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<div class="grow"></div><div class="foot"><button class="btn" data-act="zoneSave"' + (Z.saving ? ' disabled' : '') + '>' + (Z.saving ? 'Speichere …' : 'In Notion speichern') + '</button><button class="link muted" data-act="home">Zurück</button></div>';
   };
 
-  function hhmm() { return new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
-  try { if (window.claude && claude.use) claude.use('mcp').then(function (m) { if (m) { N.mcp = m; nLoadHist(); wpLoad(); flushEv(); } else { N.off = true; if (cur === 'home') render(); } }, function () {}); } catch (e) {}
+  function hhmm(t) { return new Date(t || Date.now()).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+  /* ---------- Uhrzeit von Urge und Rückfall wählen und nachträglich ändern ---------- */
+  function tval(t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function dtval(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  // Nur Uhrzeit gewählt: heute, außer sie läge in der Zukunft, dann gestern.
+  function whenT() {
+    var m = /^(\d\d):(\d\d)$/.exec(D.when || ''); if (!m) return Date.now();
+    var d = new Date(); d.setHours(+m[1], +m[2], 0, 0);
+    if (d.getTime() > Date.now() + 60000) d.setDate(d.getDate() - 1);
+    return d.getTime();
+  }
+  function timeField() {
+    return '<p style="font-weight:600;margin:10px 0 0">Um wie viel Uhr war es?</p>' +
+      '<input type="time" id="whentime" value="' + esc(D.when || tval(Date.now())) + '" aria-label="Uhrzeit">' +
+      '<p class="note" style="margin:0">Standard ist jetzt. Ändere es, wenn es früher war.</p>';
+  }
+  function timeEditor(t) {
+    var open = D.edT === t, msg = D.edT === t || D.edMsgT === t ? (D.edMsg || '') : '';
+    if (!open) return '<button class="link" style="padding:6px 0;min-height:36px" data-act="editTime" data-t="' + t + '">Uhrzeit ändern</button>' + (D.edMsgT === t && D.edMsg ? '<p class="note" role="status">' + esc(D.edMsg) + '</p>' : '');
+    return '<div class="stack" style="margin-top:6px"><input type="datetime-local" id="edtime" value="' + esc(D.edVal || dtval(t)) + '" aria-label="Datum und Uhrzeit">' +
+      '<div class="row"><button class="btn small" data-act="saveTime" data-t="' + t + '">Speichern</button><button class="btn ghost small" data-act="cancelTime">Abbrechen</button></div>' +
+      (msg ? '<p class="note" role="status">' + esc(msg) + '</p>' : '') + '</div>';
+  }
+  function timeCard() {
+    if (!D.lastT) return '';
+    return '<div class="card"><p class="note" style="margin:0">Eingetragen für ' + esc(fmt(D.lastT)) + ' Uhr</p>' + timeEditor(D.lastT) + '</div>';
+  }
+  // Ändert die Zeit eines Eintrags: lokal, in der Warteschlange oder in Notion.
+  function changeTime(oldT, newT) {
+    var e = DB.log.filter(function (x) { return x.t === oldT; })[0]; if (!e) return 'Eintrag nicht gefunden.';
+    while (DB.log.some(function (x) { return x !== e && x.t === newT; })) newT++;
+    var held = e.outcome === 'held';
+    e.t = newT;
+    if (D.lastT === oldT) D.lastT = newT;
+    var pend = (DB.pend || []).filter(function (x) { return x.t === oldT; })[0];
+    if (pend) { pend.t = newT; Object.assign(pend.p, evTimeProps(held, newT)); save(); return 'Uhrzeit geändert. Der Eintrag ist noch nicht in Notion und wird mit der neuen Zeit geschrieben.'; }
+    save();
+    if (e.nid && N.mcp) {
+      N.mcp.callTool('Notion', 'notion-update-page', { page_id: e.nid, command: 'update_properties', properties: evTimeProps(held, newT) }, { cache: false })
+        .then(function () { D.edMsg = 'Uhrzeit geändert, auch in Notion.'; D.edMsgT = newT; render(); },
+          function (er) { D.edMsg = 'In der App geändert, in Notion nicht: ' + nErr(er); D.edMsgT = newT; render(); });
+      return 'Uhrzeit geändert, Notion wird aktualisiert …';
+    }
+    return 'Uhrzeit in der App geändert. Dieser Eintrag ist in Notion nicht verknüpft, dort bitte selbst anpassen.';
+  }
+  try { if (window.claude && claude.use) claude.use('mcp').then(function (m) { if (m) { N.mcp = m; nLoadHist(); wpLoad(); flushEv(); flushLies(); } else { N.off = true; if (cur === 'home') render(); } }, function () {}); } catch (e) {}
 
   var D = {};           // Daten dieses Durchlaufs
   var stack = [];       // Verlauf für Zurück
@@ -624,7 +699,7 @@ details.more b { color: var(--fg); font-weight: 600; }
   function streak() {
     var best = null, atLeast = false;
     var falls = DB.log.filter(function (e) { return e.outcome === 'fell'; });
-    if (falls.length) { var t = falls[falls.length - 1].t, d = new Date(t); best = nDaysSince(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)); }
+    if (falls.length) { best = nDaysSince(dayISO(falls[falls.length - 1].t)); }
     if (N.hist && N.hist.length) {
       var f = N.hist.filter(function (h) { return h.fall && h.date; })[0];
       if (f) { var nd = nDaysSince(f.date); if (best === null || nd < best) best = nd; }
@@ -632,15 +707,20 @@ details.more b { color: var(--fg); font-weight: 600; }
     }
     return best === null ? null : { days: best, atLeast: atLeast };
   }
-  // Ermutigende Anzeige: sieben Tage als Punkte (grün = Gutes getan, bernstein = schwerer Tag) und ein Satz, der nur Positives zählt.
-  function isoMinus(n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  // Ermutigende Anzeige: sieben Tage als Punkte (grün = kein 🟠/🟡-Punkt gescheitert, bernstein = schwerer Tag) und ein Satz, der nur Positives zählt.
+  function isoMinus(n) { var d = new Date(Date.now() - 5 * 3600000); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function encourage() {
     var held = heldCount(), by = {}, good = 0, dots = '', todayRow = null;
     (N.hist || []).forEach(function (h) { by[h.date] = h; });
     for (var k = 6; k >= 0; k--) {
       var h = by[isoMinus(k)], cls = '';
-      if (h && h.ok + h.bad > 0) { cls = h.bad ? 'hard' : 'good'; if (h.ok) good++; }
-      dots += '<i class="' + cls + '" title="' + esc(h ? h.tag || '' : '') + '"></i>';
+      // Grün oder bernstein erst, wenn der Tag vorbei ist (k > 0). Der heutige Tag bleibt neutral, solange er noch läuft; nur ein Rückfall färbt ihn sofort rot (siehe unten).
+      if (h && k > 0) { cls = h.risk ? 'hard' : 'good'; }
+      if (h && h.ok) good++;
+      // Roter Punkt: Rückfall im roten Bereich (❌ bei Enthaltsamkeit in Notion oder lokal gespeicherter Rückfall an diesem Tag).
+      var iso = isoMinus(k);
+      if ((h && h.fall) || DB.log.some(function (e) { if (e.outcome !== 'fell') return false; return dayISO(e.t) === iso; })) cls = 'fall';
+      dots += '<i class="' + cls + '" title="' + esc((h ? h.tag || '' : '') + (cls === 'fall' ? ' · Rückfall' : '')) + '"></i>';
     }
     todayRow = by[isoMinus(0)];
     var lines = [];
@@ -648,7 +728,19 @@ details.more b { color: var(--fg); font-weight: 600; }
     if (st && !st.atLeast && st.days === 0) lines.push('Heute gab es einen Rückfall. Du bist trotzdem hier, und das zählt.');
     else if (st && !st.atLeast && st.days === 1) lines.push('Heute ist ein neuer Anfang.');
     if (st && st.days >= 2) lines.push(st.days + (st.atLeast ? ' Tage oder mehr' : ' Tage') + ' seit dem letzten Rückfall.');
-    if (N.hist && good) lines.push('An ' + good + ' von 7 Tagen hast du etwas Gutes für dich getan.');
+    // Serie: Tage ohne Rückfall bei Enthaltsamkeit (❌ in Notion oder lokal gespeicherter Rückfall). Die längste Serie stammt aus den letzten 30 Tagen, Tage ohne Eintrag zählen nicht mit. Dazu die Zahl der Selbstfürsorge-✅ dieser Woche.
+    if (N.hist && N.hist.length) {
+      var longest = 0, tmp = 0, week = 0;
+      var fellOn = function (iso) { return DB.log.some(function (e) { if (e.outcome !== 'fell') return false; return dayISO(e.t) === iso; }); };
+      for (var q = 29; q >= 0; q--) {
+        var iq = isoMinus(q), hq = by[iq];
+        if (!hq) { tmp = 0; continue; }
+        if (q < 7) week += hq.care;
+        tmp = (hq.fall || fellOn(iq)) ? 0 : tmp + 1; if (tmp > longest) longest = tmp;
+      }
+      if (st && longest > st.days && longest >= 2) lines.push('Deine längste Serie ohne Rückfall: ' + longest + ' Tage.');
+      if (week > 0) lines.push('Diese Woche hast du ' + week + (week === 1 ? ' gutes Ding' : ' gute Dinge') + ' für dich getan.');
+    }
     if (held) lines.push(held === 1 ? 'Du hast schon einen Sturm ausgehalten.' : 'Du hast schon ' + held + ' Stürme ausgehalten.');
     if (N.hist && !lines.length) lines.push('Heute ist ein guter Tag, um neu anzufangen.');
     if (N.histErr) return '<div class="card stack status"><p class="note">' + esc(N.histErr) + '</p><button class="btn ghost small" data-act="nRetry" style="width:auto">Erneut versuchen</button></div>';
@@ -660,13 +752,12 @@ details.more b { color: var(--fg); font-weight: 600; }
 
   S.home = function () {
     var n = heldCount();
-    return '<div class="stack" style="align-content:start;padding-top:28px">' +
+    return '<div class="grow stack" style="align-content:start;padding-top:28px">' +
       '<p class="kicker">Im Sturm der Lust</p>' +
       '<h1>Der Sturm geht vorbei.</h1>' +
       '<p class="lead">Du musst ihn nicht bekämpfen. Du musst ihn nur durchstehen, Schritt für Schritt.</p>' +
       encourage() + evStatus() + (N.markNote ? '<p class="note" role="status">' + esc(N.markNote) + '</p>' : '') +
       '</div>' +
-      '<div class="homewave" aria-hidden="true"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 Q75 25 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V100 H0Z" fill="#4cc9a4" fill-opacity=".10"/></svg><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 Q75 25 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V100 H0Z" fill="#4cc9a4" fill-opacity=".16"/></svg><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 Q75 25 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V100 H0Z" fill="#4cc9a4" fill-opacity=".26"/></svg></div>' +
       '<div class="foot">' +
       '<button class="btn" data-act="start">Ich spüre einen Urge</button>' +
       '<div class="seg"><button class="btn ghost small" data-go="fall" style="width:100%">Ich bin gefallen</button><button class="btn ghost small" data-go="hist" style="width:100%">Verlauf' + (n ? ' (' + n + ')' : '') + '</button></div>' +
@@ -693,19 +784,21 @@ details.more b { color: var(--fg); font-weight: 600; }
   };
 
   /* ---------- Grundlagen: das Konzept hinter der App ---------- */
-  var RES = [
-    ['So funktioniert die App', ['Ein starkes Verlangen fühlt sich an, als müsste man sofort etwas tun. Die App gibt dir stattdessen einen festen Ablauf, damit du in dem Moment nicht nachdenken musst.', '<b>Erkennen:</b> Wie stark ist es, wo bist du, was passiert gerade in deinem Körper, und aus welchem Zustand kommt es?', '<b>Verbinden:</b> Den Körper beruhigen, die Welle aushalten und dich neu verbinden, mit Gott, mit einem Menschen, mit der Wahrheit und mit deinem Warum.', '<b>Antworten:</b> Einen nächsten Schritt aus deinem Plan wählen und jemandem Bescheid geben.']],
-    ['Dorsal, Fight Mode und ventral', ['Das Bild stammt aus der Polyvagal-Theorie (Stephen Porges). Sie beschreibt drei Grundzustände des Nervensystems. Es ist ein Modell, keine Diagnose, aber es hilft, den eigenen Zustand zu benennen.', '<b>Ventral:</b> Sicherheit und Verbindung. Du bist ruhig, wach, kannst zuhören und Nähe zulassen.', '<b>Fight Mode:</b> Mobilisierung. Herz und Atem werden schneller, du stehst unter Strom, bist gestresst oder wütend. Hilfreich ist alles, was die Energie abbaut: aussprechen, schnelle Bewegung.', '<b>Dorsal:</b> Abschalten. Alles wird schwer, leer und taub, du ziehst dich zurück. Hilfreich ist alles, was dich sanft zurückholt: Licht, ruhige Bewegung, Sinne, Menschen.', 'In beiden Schutzmodi kann Lust wie ein schneller Ausweg wirken. Sie bringt dich aber nicht zurück in den ventralen Zustand, sondern meist tiefer in Leere und Scham.']],
-    ['Die drei Sätze', ['„Mein System ist im Überlebensmodus.“ Du benennst, was passiert, statt dich darin zu verlieren.', '„Es ist normal, in dieses Schutzmuster zu verfallen.“ Du nimmst dir die Scham, denn dein Körper tut, wofür er gebaut ist.', '„Möge ich fähig sein, meine ventrale Energie zu aktivieren.“ Du richtest dich auf das Ziel aus: zurück in Sicherheit und Verbindung.']],
-    ['Biochemie statt Charakterfehler', ['Wenn das Verlangen kommt, ist das Belohnungssystem aktiv und der präfrontale Kortex, der für Abwägen und Planen zuständig ist, arbeitet schlechter. Deshalb fühlt sich Nachdenken so schwer an.', 'Nachgeben hebt das Dopamin kurz an. Danach fällt es tiefer als vorher, und das Gehirn will mehr. Der Gegenspieler Dynorphin sorgt für das unangenehme Ziehen danach.', 'Darum setzt die App auf einen Ablauf statt auf Willenskraft.']],
-    ['Sehen, Wollen, Nehmen', ['Jakobus 1,15 beschreibt, wie aus Begierde Schritt für Schritt Sünde wird. Im Alltag sieht das oft so aus: Erst <b>sieht</b> man etwas, dann <b>will</b> man es, dann <b>nimmt</b> man es.', 'Je früher du eingreifst, desto leichter ist es. Beim Sehen ist es nur ein Bild, beim Nehmen hat das Verlangen schon viel Kontrolle. Aber auch dann kannst du noch stoppen.']],
-    ['Die Welle reiten', ['Ein Urge steigt an, erreicht einen Höhepunkt und fällt wieder ab, auch wenn du nichts tust. Diese Idee heißt Urge Surfing.', 'Du kämpfst nicht dagegen an und verdrängst nichts. Du beobachtest die Empfindungen im Körper, bis sie nachlassen. Meist ist die stärkste Welle nach 20 bis 30 Minuten vorbei.']],
-    ['Neu verbinden', ['<b>Zu einem geliebten Menschen:</b> Wer an jemanden denkt, den er liebt, fragt sich, wer er für diesen Menschen sein will. Das richtet das Herz neu aus.', '<b>Zum Kreuz:</b> Nach Franz von Sales kann man eine Versuchung entmachten, indem man sich gedanklich zu Christus wendet. Die Versuchung wird so zum Anlass für einen Akt der Liebe.', '<b>Lügen erkennen:</b> Im Sturm erzählt das Gehirn Dinge wie „Nur einmal“. Die App stellt jeder Lüge eine Wahrheit gegenüber.']],
-    ['Wenn ich gefallen bin', ['Die größte Gefahr nach einem Rückfall ist die Scham, weil sie dich verstecken lässt. Christus wendet sich nicht ab.', 'Sag jemandem Bescheid, schau ohne Verurteilung, was davor los war, und sprich mit dir so, wie du mit einem Freund sprechen würdest.']]
-  ];
+  function RES() {
+    return [
+      ['So funktioniert die App', ['Ein starkes Verlangen fühlt sich an, als müsste man sofort etwas tun. Die App gibt dir stattdessen einen festen Ablauf, damit du in dem Moment nicht nachdenken musst.', '<b>Erkennen:</b> Wie stark ist es, wo bist du, was passiert gerade in deinem Körper, und aus welchem Zustand kommt es?', '<b>Verbinden:</b> Den Körper beruhigen, die Welle aushalten und dich neu verbinden, mit Gott, mit einem Menschen, mit der Wahrheit und mit deinem Warum.', '<b>Antworten:</b> Einen nächsten Schritt aus deinem Plan wählen und jemandem Bescheid geben.']],
+      ['Dorsal, Fight Mode und ventral', ['Das Bild stammt aus der Polyvagal-Theorie (Stephen Porges). Sie beschreibt drei Grundzustände des Nervensystems. Es ist ein Modell, keine Diagnose, aber es hilft, den eigenen Zustand zu benennen.', '<b>Ventral:</b> Sicherheit und Verbindung. Du bist ruhig, wach, kannst zuhören und Nähe zulassen.', '<b>Fight Mode:</b> Mobilisierung. Herz und Atem werden schneller, du stehst unter Strom, bist gestresst oder wütend. Hilfreich ist alles, was die Energie abbaut: aussprechen, schnelle Bewegung.', '<b>Dorsal:</b> Abschalten. Alles wird schwer, leer und taub, du ziehst dich zurück. Hilfreich ist alles, was dich sanft zurückholt: Licht, ruhige Bewegung, Sinne, Menschen.', 'In beiden Schutzmodi kann Lust wie ein schneller Ausweg wirken. Sie bringt dich aber nicht zurück in den ventralen Zustand, sondern meist tiefer in Leere und Scham.']],
+      ['Die drei Sätze', ['Im Ablauf sagst du drei Sätze laut. Sie helfen dir, mit dir selbst freundlich zu sprechen, statt dich zu verurteilen.', '„' + esc(SENT[0]) + '“ Du benennst, was gerade passiert, statt dich darin zu verlieren.', '„' + esc(SENT[1]) + '“ Du nimmst dir die Scham, denn dein Körper tut, wofür er gebaut ist.', '„' + esc(SENT[2]) + '“ Du richtest dich auf das aus, was dir wirklich Sicherheit gibt.']],
+      ['Biochemie statt Charakterfehler', ['Wenn das Verlangen kommt, ist das Belohnungssystem aktiv und der präfrontale Kortex, der für Abwägen und Planen zuständig ist, arbeitet schlechter. Deshalb fühlt sich Nachdenken so schwer an.', 'Nachgeben hebt das Dopamin kurz an. Danach fällt es tiefer als vorher, und das Gehirn will mehr. Der Gegenspieler Dynorphin sorgt für das unangenehme Ziehen danach.', 'Darum setzt die App auf einen Ablauf statt auf Willenskraft.']],
+      ['Sehen, Wollen, Nehmen', ['Jakobus 1,15 beschreibt, wie aus Begierde Schritt für Schritt Sünde wird. Im Alltag sieht das oft so aus: Erst <b>sieht</b> man etwas, dann <b>will</b> man es, dann <b>nimmt</b> man es.', 'Je früher du eingreifst, desto leichter ist es. Beim Sehen ist es nur ein Bild, beim Nehmen hat das Verlangen schon viel Kontrolle. Aber auch dann kannst du noch stoppen.']],
+      ['Die Welle reiten', ['Ein Urge steigt an, erreicht einen Höhepunkt und fällt wieder ab, auch wenn du nichts tust. Diese Idee heißt Urge Surfing.', 'Du kämpfst nicht dagegen an und verdrängst nichts. Du beobachtest die Empfindungen im Körper, bis sie nachlassen. Meist ist die stärkste Welle nach 20 bis 30 Minuten vorbei.']],
+      ['Neu verbinden', ['<b>Zu einem geliebten Menschen:</b> Wer an jemanden denkt, den er liebt, fragt sich, wer er für diesen Menschen sein will. Das richtet das Herz neu aus.', '<b>Zum Kreuz:</b> Nach Franz von Sales kann man eine Versuchung entmachten, indem man sich gedanklich zu Christus wendet. Die Versuchung wird so zum Anlass für einen Akt der Liebe.', '<b>Lügen erkennen:</b> Im Sturm erzählt das Gehirn Dinge wie „Nur einmal“. Die App stellt jeder Lüge eine Wahrheit gegenüber.']],
+      ['Wenn ich gefallen bin', ['Die größte Gefahr nach einem Rückfall ist die Scham, weil sie dich verstecken lässt. Christus wendet sich nicht ab.', 'Sag jemandem Bescheid, schau ohne Verurteilung, was davor los war, und sprich mit dir so, wie du mit einem Freund sprechen würdest.']]
+    ];
+  }
   S.res = function () {
     return '<div class="stack"><p class="kicker">Grundlagen</p><h2>Das Konzept hinter der App.</h2>' +
-      RES.map(function (r) { return '<details class="more"><summary>' + r[0] + '</summary><div>' + r[1].map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></details>'; }).join('') +
+      RES().map(function (r) { return '<details class="more"><summary>' + r[0] + '</summary><div>' + r[1].map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></details>'; }).join('') +
       '</div><div class="grow"></div><div class="foot"><button class="btn" data-act="introAgain">Einführung noch einmal ansehen</button><button class="btn ghost" data-act="home">Zurück</button></div>';
   };
 
@@ -796,7 +889,7 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<div class="foot"><button class="btn" data-act="next">Weiter</button></div>';
   };
 
-  var SENT = ['Mein System ist im Überlebensmodus.', 'Es ist normal, in dieses Schutzmuster zu verfallen.', 'Möge ich fähig sein, meine ventrale Energie zu aktivieren.'];
+  var SENT = ['Mein System ist im Überlebensmodus.', 'Es ist normal, in dieses Schutzmuster zu verfallen.', 'Gott ist meine Sicherheit und er ist hier.'];
   var TRIG0 = ['Gedanken an eine Frau aus meinem Umfeld', 'Muss zum nächsten Termin', 'Kritik', 'Überforderung'];
   function allTrig() { return TRIG0.concat(DB.trig || []); }
   function trigBox() {
@@ -813,14 +906,16 @@ details.more b { color: var(--fg); font-weight: 600; }
     return '<div class="chips">' + allMiss().map(function (t) { return '<button class="chip' + (D.miss.indexOf(t) >= 0 ? ' sel' : '') + '" data-miss="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
       '<div class="row"><input type="text" id="newmiss" placeholder="Neue Kategorie eintragen" maxlength="40" aria-label="Neue Kategorie"><button class="btn ghost small" data-act="addMiss">Hinzufügen</button></div>';
   }
+  var DEP = '„Ich selbst werde es nie anders machen, wenn du mich mir selbst überlässt. Du selbst musst verhindern, dass ich falle und du selbst musst ändern, woran es bei mir mangelt.“';
   var PRAY = ['Beten', 'Such Gott. Ein kurzes Gebet reicht.'];
   var MOVE = ['Schnell bewegen', 'Beweg dich so schnell du kannst, bis der Druck sinkt.'];
   var MODE_STEPS = {
     dorsal: [{ t: 'breath' }, { h: PRAY[0], p: PRAY[1], img: true }, { t: 'sent', ic: 'book' },
-      { ic: 'sun', h: 'Sanfte Bewegung', p: 'Steh auf, geh ans Tageslicht, beweg dich ruhig.' },
-      { ic: 'colors', h: 'Raum und Farben wahrnehmen', p: 'Schau dich um. Benenne, was du an Farben und Dingen im Raum siehst.' },
-      { ic: 'ball', h: 'Skill nutzen', p: 'Nutze einen Skill zur Emotionsregulation, zum Beispiel einen Knetball.' },
-      { ic: 'people', h: 'Gemeinschaft suchen', p: 'Geh zu Menschen oder ruf jemanden an.' }],
+      { ic: 'sun', h: 'Vorschläge für jetzt', p: 'Such dir eins aus, das gerade passt. Du musst nicht alles tun.', sug: [
+        ['Sanfte Bewegung', 'Steh auf, geh ans Tageslicht, beweg dich ruhig.'],
+        ['Raum und Farben wahrnehmen', 'Schau dich um. Benenne, was du an Farben und Dingen im Raum siehst.'],
+        ['Skill nutzen', 'Nutze einen Skill zur Emotionsregulation, zum Beispiel einen Knetball.'],
+        ['Gemeinschaft suchen', 'Geh zu Menschen oder ruf jemanden an.']] }],
     fight: [{ t: 'breath' }, { ic: 'speak', h: 'Aussprechen', p: 'Sag laut, was dich gerade stresst.' }, { h: PRAY[0], p: PRAY[1], img: true }, { t: 'sent', ic: 'book' }, { ic: 'bolt', h: MOVE[0], p: MOVE[1] }]
   };
   function MSTEPS() { return MODE_STEPS[D.mode] || []; }
@@ -832,7 +927,7 @@ details.more b { color: var(--fg); font-weight: 600; }
     if (st.t === 'breath') return S.breathpick();
     var kick = D.mode === 'dorsal' ? 'Dorsal' : 'Fight Mode';
     if (st.t === 'sent') return '<div class="stack"><p class="kicker">' + kick + '</p>' + icon('book') + '<h2>Sag die Sätze laut.</h2><div>' + SENT.map(function (x) { return '<div class="sentence">' + x + '</div>'; }).join('') + '</div></div><div class="grow"></div><div class="foot"><button class="btn" data-act="next">Weiter</button></div>';
-    return '<div class="stack"><p class="kicker">' + kick + '</p>' + icon(st.ic) + '<h2>' + esc(st.h) + '</h2><p class="lead" style="margin:0">' + esc(st.p) + '</p>' + (st.trig ? '<p style="font-weight:600;margin:8px 0 0">Was stresst dich?</p>' + trigBox() : '') + (st.img ? '<img class="jesus" src="jesus.jpg" alt="Christus am Kreuz im Abendlicht" onerror="this.remove()">' : '') + '</div><div class="grow"></div><div class="foot"><button class="btn" data-act="next">Weiter</button></div>';
+    return '<div class="stack"><p class="kicker">' + kick + '</p>' + icon(st.ic) + '<h2>' + esc(st.h) + '</h2><p class="lead" style="margin:0">' + esc(st.p) + '</p>' + (st.sug ? '<div class="sugs">' + st.sug.map(function (s) { return '<div class="card sug"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' : '') + (st.trig ?'<p style="font-weight:600;margin:8px 0 0">Was stresst dich?</p>' + trigBox() : '') + (st.img ? '<img class="jesus" src="jesus.jpg" alt="Christus am Kreuz im Abendlicht" onerror="this.remove()"><p class="dep">' + esc(DEP) + '</p>' : '') + '</div><div class="grow"></div><div class="foot"><button class="btn" data-act="next">Weiter</button></div>';
   }
   for (var mi = 0; mi < 7; mi++) (function (i) { S['m' + i] = function () { return modeStep(i); }; })(mi);
   S.state = function () {
@@ -850,7 +945,7 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<div class="foot"><button class="link muted" data-act="next">Überspringen</button></div>';
   };
 
-  S.breath = function () {
+  S.breath =function () {
     return '<div class="breath" id="bscreen">' +
       '<div class="bar"><span id="bt" style="font-variant-numeric:tabular-nums"></span><button data-act="breathSkip">Überspringen</button></div>' +
       '<div class="msg"><h2 id="bmsg">Atme langsam ein…</h2><div class="count" id="bcount">4</div></div>' +
@@ -913,22 +1008,23 @@ details.more b { color: var(--fg); font-weight: 600; }
   var LIES_VIEW = 'view://c2aa066d-043f-4194-9e2d-4059aecba3f4', LIES_DS = 'eb11de36-ac3b-49ff-a832-271db0ecd1dd';
   // Passende Wahrheit zu jeder Lüge. Eigene Antworten aus „Lügen erkennen“ (DB.truths) werden zusätzlich gezeigt.
   var LIE_TRUTHS = {
-    'Lieber Masturbieren als Pornos': 'Beides nährt denselben Kreislauf. Es gibt kein kleineres Übel, nur den nächsten Schritt von Sehen zu Nehmen (Jakobus 1,15). Christus ruft mich in die Freiheit, nicht in einen Kompromiss.',
+    'Lieber Masturbieren als Pornos': 'Beides nährt denselben Kreislauf. Es gibt kein kleineres Übel, nur den nächsten Schritt von Sehen zu Nehmen: „Wenn die Begierde empfangen hat, gebiert sie die Sünde; die Sünde aber, wenn sie vollendet ist, gebiert den Tod“ (Jakobus 1,15). Christus ruft mich in die Freiheit, nicht in einen Kompromiss.',
     'Nur dieses eine Mal': 'Es bleibt nie bei einem Mal, das hat mir die Erfahrung gezeigt. „Die Gnade genügt dir“ (2. Korinther 12,9). Gott gibt mir jetzt die Kraft, Nein zu sagen.',
     'Ich brauche das gegen Stress': 'Es löst den Stress nicht, es bringt Leere und Scham dazu. Meine Last darf ich bei Jesus abladen: „Kommt her zu mir, alle, die ihr mühselig und beladen seid“ (Matthäus 11,28).',
-    'Ich bin eh schon gescheitert': 'Ein Fall macht mich nicht zum Gescheiterten. „Der Gerechte fällt siebenmal und steht wieder auf“ (Sprüche 24,16). Gottes Barmherzigkeit ist jeden Morgen neu (Klagelieder 3,22-23).',
+    'Ich bin eh schon gescheitert': 'Ein Fall macht mich nicht zum Gescheiterten. „Der Gerechte fällt siebenmal und steht wieder auf“ (Sprüche 24,16). Gottes Barmherzigkeit ist jeden Morgen neu: „Seine Barmherzigkeit hat noch kein Ende, sondern sie ist jeden Morgen neu, und deine Treue ist groß“ (Klagelieder 3,22-23).',
     'Morgen fange ich neu an': 'Gott schenkt mir den Neuanfang heute, im jetzigen Moment. „Heute, wenn ihr seine Stimme hört, verhärtet eure Herzen nicht“ (Hebräer 3,15).',
-    'Es ist egal': 'Es ist Gott nicht egal, denn ich bin ihm nicht egal. Mein Leib ist ein Tempel des Heiligen Geistes (1. Korinther 6,19), und mein Herz, meine Zukunft und meine Beziehungen sind es wert, geschützt zu werden.',
-    'Ich habe es mir verdient': 'Ich verdiene Liebe und Ruhe, und die finde ich bei Gott, nicht in diesem Verlangen. Es verspricht Belohnung und liefert Leere. Er sättigt, was wirklich hungrig ist (Psalm 107,9).',
+    'Es ist egal': 'Es ist Gott nicht egal, denn ich bin ihm nicht egal. „Euer Leib ist ein Tempel des Heiligen Geistes, der in euch ist und den ihr von Gott habt“ (1. Korinther 6,19). Mein Herz, meine Zukunft und meine Beziehungen sind es wert, geschützt zu werden.',
+    'Ich habe es mir verdient': 'Ich verdiene Liebe und Ruhe, und die finde ich bei Gott, nicht in diesem Verlangen. Es verspricht Belohnung und liefert Leere. Er sättigt, was wirklich hungrig ist: „Er sättigt die durstige Seele und füllt die hungrige Seele mit Gutem“ (Psalm 107,9).',
     'Nur kurz schauen': 'Kurz schauen ist Schritt eins von Sehen, Wollen, Nehmen. „Ich habe einen Bund geschlossen mit meinen Augen“ (Hiob 31,1). Ich wende den Blick jetzt ab und schaue zu Jesus.',
     'Zu müde zum Kämpfen': 'Ich muss nicht aus eigener Kraft kämpfen. „Meine Kraft ist in den Schwachen mächtig“ (2. Korinther 12,9). Müdigkeit ist ein Grund, mich auszuruhen und Gott festzuhalten, nicht nachzugeben.',
-    'Ist doch nicht so schlimm': 'Es zerstört, was ich eigentlich will: echte Nähe, Reinheit, Freiheit. Der Preis ist Scham und Leere, und Gott will mir mehr geben als das.',
+    'Ist doch nicht so schlimm': 'Es zerstört, was ich eigentlich will: echte Nähe, Reinheit, Freiheit. Der Preis ist Scham und Leere: „Manchem scheint ein Weg recht, aber zuletzt bringt er ihn zum Tode“ (Sprüche 14,12). Gott will mir mehr geben als das.',
     'Ich habe es im Griff': 'Wenn ich es im Griff hätte, bräuchte ich diesen Moment nicht. Stark bin ich, wenn ich Hilfe annehme: „Wenn ich schwach bin, dann bin ich stark“ (2. Korinther 12,10). Ich sage Bescheid und gehe den Ablauf.',
-    'Es merkt ja keiner': 'Gott sieht mich, und das ist keine Drohung, sondern Liebe: „Du bist ein Gott, der mich sieht“ (1. Mose 16,13). Was im Verborgenen bleibt, wächst; was ich ins Licht bringe, verliert seine Macht (1. Johannes 1,7).',
-    'Sie ist ein Objekt / eine Funktion.': 'Sie wird zu etwas, das mir etwas gibt, statt ein Mensch mit eigener Geschichte, eigenem Willen und eigener Würde zu sein.',
-    'Sie gehört mir in diesem Moment.': 'Ich verfüge über sie, obwohl sie Gottes Tochter ist und niemandem gehört.',
-    'Es schadet ja niemandem.': 'Es verändert, wie ich ihr und anderen Frauen real begegne.',
-    'Endlich gibt mir jemand Liebe, ohne dass ich sie an mich reißen muss':'Echte Liebe entsteht in Treue und Wahrheit, nicht im Konsum. Gott liebt mich schon jetzt bedingungslos (Römer 5,8), und die Frau, die ich einmal lieben werde, wird mehr Würde verdienen als ein Bildschirm.'
+    'Es merkt ja keiner': 'Gott sieht mich, und das ist keine Drohung, sondern Liebe: „Du bist ein Gott, der mich sieht“ (1. Mose 16,13). Was im Verborgenen bleibt, wächst; was ich ins Licht bringe, verliert seine Macht: „Wenn wir im Licht wandeln, wie er im Licht ist, so haben wir Gemeinschaft untereinander, und das Blut Jesu, seines Sohnes, macht uns rein von aller Sünde“ (1. Johannes 1,7).',
+    'Sie stillt gerade mein Bedürfnis nach Nähe und Liebe': 'Sie wird zu einem Objekt, das mir etwas gibt, statt ein Mensch mit eigener Geschichte, eigenem Willen und eigener Würde zu sein. „Gott schuf den Menschen zu seinem Bilde“ (1. Mose 1,27).',
+    'Sie gehört mir in diesem Moment.': 'Ich verfüge über sie, obwohl sie Gottes Tochter ist und allein Ihm gehört. „Fürchte dich nicht, denn ich habe dich erlöst; ich habe dich bei deinem Namen gerufen; du bist mein!“ (Jesaja 43,1).',
+    'Es schadet ja niemandem.': 'Es verändert, wie ich ihr und anderen Frauen real begegne. „Die Liebe tut dem Nächsten nichts Böses“ (Römer 13,10).',
+    'Endlich gibt mir jemand Liebe, ohne dass ich sie an mich reißen muss':'Echte Liebe entsteht in Treue und Wahrheit, nicht im Konsum. Gott liebt mich schon jetzt bedingungslos: „Gott erweist seine Liebe zu uns darin, dass Christus für uns gestorben ist, als wir noch Sünder waren“ (Römer 5,8). Und die Frau, die ich einmal lieben werde, wird mehr Würde verdienen als ein Bildschirm.',
+    'Ohne kann ich nicht einschlafen': 'Schlaf kommt aus Müdigkeit und einem ruhigen Körper, nicht aus dieser Handlung. Der Drang ist Spannung, die ich spüren und benennen darf, kein Befehl, und er flaut wie eine Welle ab. Ruhe empfange ich: „Seinen Freunden gibt er’s im Schlaf“ (Psalm 127,2).'
   };
   function truthsFor(lies) {
     return (lies || []).map(function (l) {
@@ -1005,21 +1101,62 @@ details.more b { color: var(--fg); font-weight: 600; }
       .then(function (r) { var pp = nData(r), pg = pp && pp.pages && pp.pages[0]; if (pg && pg.url) { N.liesMap = N.liesMap || {}; N.liesMap[v] = pg.url; } N.lies = (N.lies || []).concat(v); DB.lies = (DB.lies || []).filter(function (x) { return x !== v; }); save(); D.liesNote = 'In Notion gespeichert.'; if (cur === 'lies') render(); if (N.pendTruth && N.pendTruth[v]) { var pt = N.pendTruth[v]; delete N.pendTruth[v]; nSetTruth(v, pt); } },
         function () { D.liesNote = 'Nur in der App gespeichert, Notion hat nicht geantwortet.'; if (cur === 'lies') render(); });
   }
-  // Trägt die gewählten Lügen in die Spalte "Manipulationen" der heutigen Zeile ein (zählt in der Gedanken-Statistik mit).
+  // Trägt die gewählten Lügen in die Spalte "Manipulationen" der Zeile des Tages ein (zählt in der Gedanken-Statistik mit).
+  // Der Eintrag wird erst in DB.pendLies gemerkt und erst nach Erfolg entfernt. Fehlende Lügen werden vorher in Notion angelegt.
+  var liesBusy = false;
+  function lieKey(x) { return String(x || '').trim().toLowerCase(); }
   function nLogLies(list) {
-    if (!N.mcp || !list.length) return;
-    var urls = list.map(function (l) { return (N.liesMap || {})[l]; }).filter(Boolean);
-    if (!urls.length) { N.liesLogNote = 'Die Lügen konnten nicht mit Notion verknüpft werden.'; return; }
-    nFresh();
-    nToday().then(function (row) {
-      if (!row) throw { code: 'no_row' };
-      var old = []; try { old = JSON.parse(row['Manipulationen'] || '[]'); } catch (e) {}
-      var norm = function (u) { return String(u).replace(/[?#].*$/, '').replace(/-/g, '').toLowerCase(); };
-      var have = old.map(norm), add = urls.filter(function (u) { return have.indexOf(norm(u)) < 0; });
-      if (!add.length) return 'same';
-      return N.mcp.callTool('Notion', 'notion-update-page', { page_id: row.url, command: 'update_properties', properties: { 'Manipulationen': old.concat(add) } }, { cache: false });
-    }).then(function () { N.liesLogNote = 'Die Lügen sind in deiner Recovery Zone von heute eingetragen.'; nFresh(); if (cur === 'connect') render(); },
-      function (e) { N.liesLogNote = e && e.code === 'no_row' ? 'Für heute gibt es in Notion keine Zeile, die Lügen wurden dort nicht eingetragen.' : nErr(e) + ' Die Lügen wurden in Notion nicht eingetragen.'; if (cur === 'connect') render(); });
+    if (!list || !list.length) return;
+    DB.pendLies = (DB.pendLies || []).concat([{ d: todayISO(), l: list.slice(), n: 0 }]); save();
+    flushLies();
+  }
+  function flushLies() {
+    if (!N.mcp || liesBusy || !(DB.pendLies || []).length) return;
+    liesBusy = true;
+    var it = DB.pendLies[0], dayRow = null;
+    var load = N.lies ? Promise.resolve() : N.mcp.callTool('Notion', 'notion-query-data-sources', { data: { mode: 'view', view_url: LIES_VIEW, page_size: 100 } }, { cache: false }).then(function (r) {
+      var rows = (nData(r) && nData(r).results) || [];
+      N.liesMap = N.liesMap || {}; N.truthMap = N.truthMap || {};
+      rows.forEach(function (x) { var t = (x['Gedanke'] || '').trim(); if (t && x.url) N.liesMap[t] = x.url; if (t && x['Wahrheit']) N.truthMap[t] = String(x['Wahrheit']).trim(); });
+      N.lies = rows.map(function (x) { return (x['Gedanke'] || '').trim(); }).filter(Boolean);
+    });
+    load.then(function () {
+      N.liesMap = N.liesMap || {};
+      var find = function (l) { if (N.liesMap[l]) return N.liesMap[l]; for (var k in N.liesMap) if (lieKey(k) === lieKey(l)) return N.liesMap[k]; return ''; };
+      // Lügen, die es in Notion noch nicht gibt (nur lokal gespeichert), werden zuerst dort angelegt.
+      return it.l.reduce(function (pr, l) {
+        return pr.then(function (urls) {
+          var u = find(l);
+          if (u) return urls.concat(u);
+          return N.mcp.callTool('Notion', 'notion-create-pages', { parent: { type: 'data_source_id', data_source_id: LIES_DS }, pages: [{ properties: { 'Gedanke': l } }] }, { cache: false }).then(function (r) {
+            var pp = nData(r), pg = pp && pp.pages && pp.pages[0];
+            if (!pg || !pg.url) throw { code: 'no_url' };
+            N.liesMap[l] = pg.url; N.lies = (N.lies || []).concat(l); DB.lies = (DB.lies || []).filter(function (x) { return x !== l; });
+            if (N.pendTruth && N.pendTruth[l]) { var pt = N.pendTruth[l]; delete N.pendTruth[l]; nSetTruth(l, pt); }
+            return urls.concat(pg.url);
+          });
+        });
+      }, Promise.resolve([]));
+    }).then(function (urls) {
+      nFresh();
+      return nToday(it.d).then(function (row) {
+        if (!row) throw { code: 'no_row' };
+        var old = []; try { old = JSON.parse(row['Manipulationen'] || '[]'); } catch (e) {}
+        var norm = function (u) { return String(u).replace(/[?#].*$/, '').replace(/-/g, '').toLowerCase(); };
+        var have = old.map(norm), add = urls.filter(function (u, i) { return have.indexOf(norm(u)) < 0 && urls.indexOf(u) === i; });
+        if (!add.length) return 'same';
+        return N.mcp.callTool('Notion', 'notion-update-page', { page_id: row.url, command: 'update_properties', properties: { 'Manipulationen': old.concat(add) } }, { cache: false });
+      });
+    }).then(function () {
+      DB.pendLies.shift(); N.liesLogNote = 'Die Lügen sind in deiner Recovery Zone eingetragen.'; liesBusy = false; save(); nFresh(); nLoadHist();
+      if (cur === 'connect' || cur === 'home') render(); flushLies();
+    }, function (e) {
+      liesBusy = false; it.n = (it.n || 0) + 1;
+      var noRow = e && e.code === 'no_row';
+      N.liesLogNote = (noRow ? 'Für diesen Tag gibt es in Notion keine Zeile.' : nErr(e)) + ' Die Lügen sind noch nicht in Notion eingetragen. Es wird beim nächsten Öffnen erneut versucht.';
+      if (it.n >= 8) { DB.failed = (DB.failed || []).concat([it]); DB.pendLies.shift(); }
+      save(); if (cur === 'connect' || cur === 'home') render();
+    });
   }
   S.lies = function () {
     D.liesSel = D.liesSel || [];
@@ -1058,10 +1195,10 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<p class="lead" style="margin:0">Spür die Wärme und bleib dort. Lass dir Zeit.</p>' +
       '<div class="card"><p class="serif" style="font-size:22px;line-height:1.3">Welcher Mensch möchte ich für sie sein?</p></div>' +
       '<div class="bubbles">' + list.map(function (b, k) {
-        return '<button class="bub' + (sel.indexOf(b) >= 0 ? ' sel' : '') + '" data-bub="' + esc(b) + '" style="--d:' + (4 + (k * 7) % 4) + 's;--dl:-' + ((k * 13) % 7) + 's;--dx:' + ((((k * 5) % 13) - 6) * 2) + 'px;--dy:-' + (16 + (k * 3) % 12) + 'px">' + esc(b) + '</button>';
+        return '<span class="bub">' + esc(b) + '</span>';
       }).join('') + '</div>' +
       '<div class="row"><input type="text" id="newbub" placeholder="Neue Blase, z. B. geduldig sein" aria-label="Neue Blase" maxlength="40"><button class="btn small" data-act="addBub" style="width:auto">Hinzufügen</button></div>' +
-      '<p class="note">Tippe an, was du für sie sein willst. Neue Blasen bleiben dauerhaft gespeichert.</p></div>' +
+      '<p class="note">Neue Blasen bleiben dauerhaft gespeichert.</p></div>' +
       '<div class="grow"></div><div class="foot"><button class="btn" data-act="connDone" data-k="love">Fertig</button></div>';
   };
 
@@ -1101,14 +1238,42 @@ details.more b { color: var(--fg); font-weight: 600; }
       (D.standalone ? '<button class="btn" data-act="home">Fertig</button>' : '<button class="btn" data-act="next">Weiter</button>') + '</div>';
   };
 
+  // Auslöser und aktueller Mangel gehen mit der Nachricht an den Rechenschaftspartner mit.
+  function msgCtx(key) {
+    var l = [];
+    if (key === 'fmsg' && (D.fp || []).length) l.push('Gefallen bei: ' + D.fp.join(', '));
+    if ((D.trig || []).length) l.push('Auslöser: ' + D.trig.join(', '));
+    if ((D.miss || []).length) l.push('Was mir gerade fehlt: ' + D.miss.join(', '));
+    return l.join('\n');
+  }
+  function curMsg(key, txt) { return (txt != null ? txt : DB[key] || (key === 'fmsg' ? FALL_MSG : DEFAULT_MSG)) + (msgCtx(key) ? '\n\n' + msgCtx(key) : ''); }
+  // Echte Links (kein Skript), damit iOS sie als Tipp des Nutzers öffnet. Der Text steckt im Link und wird beim Tippen zusätzlich kopiert.
+  function lnk(key, label, base) {
+    return '<a class="btn small" data-link="1" data-key="' + key + '" data-base="' + esc(base) + '" href="' + esc(base + encodeURIComponent(curMsg(key))) + '" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none;width:auto">' + label + '</a>';
+  }
+  function refreshLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-link]'), function (a) { a.href = a.getAttribute('data-base') + encodeURIComponent(curMsg(a.getAttribute('data-key'))); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-link]'); if (!a) return;
+    var ts = document.getElementById('toast'), txt = curMsg(a.getAttribute('data-key'));
+    try { navigator.clipboard.writeText(txt).then(function () { if (ts) ts.textContent = 'Nachricht kopiert. Falls sich nichts öffnet, einfügen.'; }, function () {}); } catch (err) {}
+  });
   function msgBox(key) {
     key = key || 'msg';
+    var ctx = msgCtx(key);
     return '<textarea id="msg" data-key="' + key + '" style="min-height:130px" aria-label="Nachricht an Rechenschaftspartner">' + esc(DB[key] || (key === 'fmsg' ? FALL_MSG : DEFAULT_MSG)) + '</textarea>' +
-      '<div class="row" style="align-items:center"><button class="btn small" data-act="copy">Nachricht kopieren</button><span class="toast" id="toast" role="status"></span></div>';
+      (ctx ? '<p class="note" style="white-space:pre-line;margin:0">Wird mitgeschickt:\n' + esc(ctx) + '</p>' : '') +
+      '<div class="row" style="align-items:center;flex-wrap:wrap">' +
+      (navigator.share ? '<button class="btn small" data-act="share" style="width:auto">Teilen</button>' : '') +
+      lnk(key, 'Nachrichten', 'sms:&body=') +
+      lnk(key, 'WhatsApp', 'https://wa.me/?text=') +
+      lnk(key, 'Kurzbefehl', 'shortcuts://run-shortcut?name=' + encodeURIComponent('Bescheid geben') + '&input=text&text=') +
+      '<button class="link muted" data-act="copy">Nachricht kopieren</button><span class="toast" id="toast" role="status"></span></div>';
   }
   S.flag = function () {
     return '<div class="stack"><p class="kicker">Respond</p><h2>Gib deinem Rechenschaftspartner Bescheid.</h2>' +
-      '<p class="lead" style="margin:0">Du bist nicht allein damit. Kopiere die Nachricht und schick sie per Messenger.</p>' + msgBox() + '</div>' +
+      '<p class="lead" style="margin:0">Du bist nicht allein damit. Schick die Nachricht direkt per Messenger oder kopiere sie.</p>' + msgBox() + '</div>' +
       '<div class="grow"></div><div class="foot"><button class="btn" data-act="next">Weiter</button><button class="link muted" data-act="next">Das möchte ich gerade nicht</button></div>';
   };
 
@@ -1120,7 +1285,7 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<div class="blobwrap"><div class="blob" id="blob"></div></div>' +
       '<div class="strength-word" id="sw"></div>' +
       '<input type="range" id="rng2" min="1" max="10" value="' + v + '" aria-label="Stärke jetzt">' +
-      '<div class="rangelabels"><span>Leicht</span><span>Stark</span></div></div>' +
+      '<div class="rangelabels"><span>Leicht</span><span>Stark</span></div>' + timeField() + '</div>' +
       '<div class="grow"></div><div class="foot"><button class="btn" data-act="finish">Speichern</button></div>';
   };
   function blob2() {
@@ -1136,8 +1301,9 @@ details.more b { color: var(--fg); font-weight: 600; }
     return '<div class="grow stack" style="align-content:center;text-align:left">' +
       '<p class="kicker">Geschafft</p><h1>Du hast den Sturm ausgehalten.</h1>' +
       '<p class="lead">Das war dein ' + n + '. ausgehaltener Sturm. Jedes Mal, wenn du ihn aushältst, wird der alte Kreislauf schwächer.</p>' +
+      '<div class="reply serif" style="font-size:20px;line-height:1.35">„Selig ist der Mann, der die Versuchung standhaft erträgt; denn nachdem er sich bewährt hat, wird er die Krone des Lebens empfangen, welche er denen verheissen hat, die ihn lieben.“<br><small class="note" style="font-family:var(--sans)">Jakobus 1,12</small></div>' +
       (D.next ? '<div class="card"><p class="note" style="margin-bottom:4px">Als Nächstes</p><p class="serif" style="font-size:22px">' + esc(D.next) + '</p></div>' : '') +
-      truthCards(D.liesSel) +
+      timeCard() + truthCards(D.liesSel) +
       (N.note ? '<p class="note">' + esc(N.note) + '</p>' : '') + evStatus() +
       '</div>' +
       '<div class="foot"><button class="btn" data-act="home">Fertig</button></div>';
@@ -1147,15 +1313,16 @@ details.more b { color: var(--fg); font-weight: 600; }
     return '<div class="grow stack" style="align-content:center;text-align:left">' +
       '<p class="kicker">Gespeichert</p><h1>Du bist nicht unverzeihlich.</h1>' +
       '<p class="lead">Steh auf. Christus steht schon bei dir. Das sind die Lügen von eben und die Wahrheit dazu:</p>' +
-      truthCards(D.liesSel) + (N.note ? '<p class="note">' + esc(N.note) + '</p>' : '') + evStatus() +
+      timeCard() + truthCards(D.liesSel) + (N.note ? '<p class="note">' + esc(N.note) + '</p>' : '') + evStatus() +
       '</div><div class="foot"><button class="btn" data-act="home">Fertig</button></div>';
   };
+
 
   var FALL = [
     ['Die Scham ist die Falle.', 'Die Stimme, die flüstert „Du bist unverzeihlich“, will dich von Gottes Liebe trennen. Glaub ihr nicht.'],
     ['Geh sofort zu Christus.', 'Er wendet sich nicht ab. Er steht mit dir im Dreck, schaut dich barmherzig an und vergibt bedingungslos. Versteck dich nicht.'],
-    ['Sag jemandem Bescheid.', 'Ein Rechenschaftspartner oder deine Gemeinschaft, damit du nicht allein damit bist.'],
     ['Was war davor los?', 'Wähle, was zutrifft.'],
+    ['Sag jemandem Bescheid.', 'Ein Rechenschaftspartner oder deine Gemeinschaft, damit du nicht allein damit bist. Auslöser und was dir fehlt gehen mit.'],
     ['Mitgefühl statt Selbstverurteilung.', 'Sag die drei Sätze langsam.']
   ];
   function fallForm() {
@@ -1176,13 +1343,13 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<input type="range" id="frng" min="1" max="10" value="' + (D.strength || 5) + '" aria-label="Stärke des Urge von 1 bis 10">' +
       '<p style="' + q + '">Was hat ihn ausgelöst?</p>' + trigBox() +
       '<p style="' + q + '">Welche Lügen hat dir dein Gehirn erzählt?</p>' + liesBox() +
-      '<p style="' + q + '">Was hat dir gefehlt?</p>' + missBox();
+      '<p style="' + q + '">Was hat dir gefehlt?</p>' + missBox() + timeField();
   }
   S.fall = function () {
     var i = D.fx || 0, f = FALL[i], extra = '';
-    if (i === 1) extra = '<img class="jesus" src="jesus.jpg" alt="Christus am Kreuz im Abendlicht" onerror="this.remove()">';
-    if (i === 2) extra = msgBox('fmsg');
-    if (i === 3) extra = fallForm();
+    if (i === 1) extra = '<img class="jesus" src="jesus.jpg" alt="Christus am Kreuz im Abendlicht" onerror="this.remove()"><p class="dep">' + esc(DEP) + '</p>';
+    if (i === 2) extra = fallForm();
+    if (i === 3) extra = msgBox('fmsg');
     if (i === 4) extra = '<div>' + ['Dies ist ein Augenblick des Leidens.', 'Leid gehört zum Leben.', 'Möge ich mir geben, was ich brauche.'].map(function (s) { return '<div class="sentence">' + s + '</div>'; }).join('') + '</div>';
     var last = i === FALL.length - 1;
     return '<div class="stack"><p class="kicker">Wenn ich gefallen bin</p><h2>' + esc(f[0]) + '</h2><p class="lead" style="margin:0">' + esc(f[1]) + '</p>' + extra +
@@ -1223,15 +1390,75 @@ details.more b { color: var(--fg); font-weight: 600; }
         (withAlone.length ? '<p class="note">' + aloneN + ' von ' + withAlone.length + ' Malen warst du allein.</p>' : '') + '</div>' : '') +
       notion +
       '<div>' + L.slice(0, 30).map(function (e) {
-        return '<div class="entry"><div><b>' + fmt(e.t) + '</b><br><small>' + esc(e.place || 'Ort offen') + (e.alone === true ? ' · allein' : e.alone === false ? ' · nicht allein' : '') + (e.before ? ' · Stärke ' + e.before + (e.after ? ' → ' + e.after : '') : '') + '</small></div><span class="pill ' + e.outcome + '">' + (e.outcome === 'held' ? 'ausgehalten' : 'Rückfall') + '</span></div>';
+        return '<div class="entry"><div><b>' + fmt(e.t) + '</b><br><small>' + esc(e.place || 'Ort offen') + (e.alone === true ? ' · allein' : e.alone === false ? ' · nicht allein' : '') + (e.before ? ' · Stärke ' + e.before + (e.after ? ' → ' + e.after : '') : '') + '</small></div><span class="pill ' + e.outcome + '">' + (e.outcome === 'held' ? 'ausgehalten' : 'Rückfall') + '</span><div style="grid-column:1/-1">' + timeEditor(e.t) + '</div></div>';
       }).join('') + '</div></div>' +
       '<div class="grow"></div><div class="foot"><button class="btn ghost" data-act="home">Zurück</button></div>';
   };
 
   /* ---------- Render & Events ---------- */
+  /* Blasen: elastische Stöße (Impulserhaltung, Masse = Fläche) und Wandabprall; Zustand bleibt über Re-Renders erhalten */
+  var bubRun = false, BUB = {};
+  function bubFloat() {
+    if (bubRun) return;
+    bubRun = true;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var last = 0;
+    function fits(b, list, W, H) {
+      if (b.x < 0 || b.y < 0 || b.x + b.w > W || b.y + b.h > H) return false;
+      for (var i = 0; i < list.length; i++) { var o = list[i]; if (o !== b && b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h) return false; }
+      return true;
+    }
+    function tick(now) {
+      var els = document.querySelectorAll('.bub'), box = document.querySelector('.bubbles');
+      if (!els.length || !box) { bubRun = false; return; }
+      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now;
+      var W = box.clientWidth, list = [], area = 0, i, j;
+      for (i = 0; i < els.length; i++) {
+        var key = els[i].textContent, b = BUB[key];
+        if (!b) b = BUB[key] = { x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, fresh: true };
+        b.el = els[i]; b.w = els[i].offsetWidth; b.h = els[i].offsetHeight; area += (b.w + 12) * (b.h + 12); list.push(b);
+      }
+      var H = Math.max(240, Math.ceil(area * 2.4 / Math.max(W, 1)));
+      if (box.style.height !== H + 'px') box.style.height = H + 'px';
+      list.forEach(function (b) {
+        if (!b.fresh) return;
+        b.fresh = false;
+        for (var t = 0; t < 60; t++) { b.x = Math.random() * Math.max(W - b.w, 0); b.y = Math.random() * Math.max(H - b.h, 0); if (fits(b, list.filter(function (o) { return !o.fresh && o !== b; }), W, H)) break; }
+        var a = Math.random() * 6.2832, v = 7 + Math.random() * 7;
+        b.vx = Math.cos(a) * v; b.vy = Math.sin(a) * v;
+      });
+      if (!still && dt) {
+        for (i = 0; i < list.length; i++) {
+          var p = list[i];
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx); } else if (p.x + p.w > W) { p.x = Math.max(W - p.w, 0); p.vx = -Math.abs(p.vx); }
+          if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy); } else if (p.y + p.h > H) { p.y = Math.max(H - p.h, 0); p.vy = -Math.abs(p.vy); }
+        }
+        for (i = 0; i < list.length; i++) for (j = i + 1; j < list.length; j++) {
+          var A = list[i], B = list[j];
+          var ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+          if (ox <= 0 || oy <= 0) continue;
+          var mA = A.w * A.h, mB = B.w * B.h, s = mA + mB, k, dir;
+          if (ox < oy) {
+            dir = (A.x + A.w / 2 < B.x + B.w / 2) ? -1 : 1;
+            A.x += dir * ox * mB / s; B.x -= dir * ox * mA / s;
+            if ((A.vx - B.vx) * dir < 0) { k = A.vx; A.vx = ((mA - mB) * A.vx + 2 * mB * B.vx) / s; B.vx = ((mB - mA) * B.vx + 2 * mA * k) / s; }
+          } else {
+            dir = (A.y + A.h / 2 < B.y + B.h / 2) ? -1 : 1;
+            A.y += dir * oy * mB / s; B.y -= dir * oy * mA / s;
+            if ((A.vy - B.vy) * dir < 0) { k = A.vy; A.vy = ((mA - mB) * A.vy + 2 * mB * B.vy) / s; B.vy = ((mB - mA) * B.vy + 2 * mA * k) / s; }
+          }
+        }
+      }
+      for (i = 0; i < list.length; i++) list[i].el.style.transform = 'translate(' + list[i].x.toFixed(1) + 'px,' + list[i].y.toFixed(1) + 'px)';
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
   function render() {
     chrome();
     $v.innerHTML = S[cur]();
+    if (cur === 'love') bubFloat();
     if (cur === 'strength') { var r = document.getElementById('rng'); r.addEventListener('input', blob); blob(); }
     if (cur === 'done') { var r2 = document.getElementById('rng2'); r2.addEventListener('input', blob2); blob2(); }
     if (cur === 'hist' && !N.histBusy) { N.histBusy = true; nLoadHist(); }
@@ -1249,6 +1476,8 @@ details.more b { color: var(--fg); font-weight: 600; }
     if (nm) { nm.value = D.newmiss || ''; nm.addEventListener('input', function () { D.newmiss = nm.value; }); }
     var fr = document.getElementById('frng');
     if (fr) fr.addEventListener('input', function () { D.strength = +fr.value; document.getElementById('frv').textContent = fr.value; });
+    var wtm = document.getElementById('whentime'); if (wtm) wtm.addEventListener('input', function () { D.when = wtm.value; });
+    var edt = document.getElementById('edtime'); if (edt) edt.addEventListener('input', function () { D.edVal = edt.value; });
     var np = document.getElementById('newplace');
     if (np) np.addEventListener('input', function () { D.custom = np.value; });
     if (cur === 'cost') { var cb = document.getElementById('cbtxt'); cb.addEventListener('input', function () { DB.cbi[D.cbx || 0] = cb.value; save(); }); }
@@ -1256,7 +1485,7 @@ details.more b { color: var(--fg); font-weight: 600; }
     var zn = document.getElementById('znote');
     if (zn) zn.addEventListener('input', function () { Z.note = zn.value; });
     var m = document.getElementById('msg');
-    if (m) m.addEventListener('input', function () { DB[m.getAttribute('data-key') || 'msg'] = m.value; save(); });
+    if (m) m.addEventListener('input', function () { DB[m.getAttribute('data-key') || 'msg'] = m.value; save(); refreshLinks(); });
   }
 
   var ACT = {
@@ -1270,7 +1499,7 @@ details.more b { color: var(--fg); font-weight: 600; }
     planHome: function () { D = { standalone: true }; go('plan'); },
     breathSkip: function () { afterBreath(); },
     crossNext: function () { D.cx = (D.cx || 0) + 1; render(); },
-    fallNext: function () { if (D.fx === 3) commitPlace(); D.fx = (D.fx || 0) + 1; render(); },
+    fallNext: function () { if (D.fx === 2) commitPlace(); D.fx = (D.fx || 0) + 1; render(); },
     addBub: function () {
       var i = document.getElementById('newbub'), v = i.value.trim().slice(0, 40); if (!v) return;
       var known = (DB.bubbles || []).filter(function (x) { return x.toLowerCase() === v.toLowerCase(); })[0];
@@ -1298,18 +1527,34 @@ details.more b { color: var(--fg); font-weight: 600; }
     },
     connDone: function (el) { if (el.getAttribute('data-k') === 'lies') { N.liesLogNote = ''; nLogLies(D.liesSel || []); } markConn(el.getAttribute('data-k')); D.cx = 0; D.lx = 0; D.cbx = 0; history_pop(); },
     addPlan: function () { var i = document.getElementById('newplan'), v = i.value.trim(); if (v) { DB.plan.push(v); wpChanged(); render(); } },
+    share: function () {
+      var t = document.getElementById('msg');
+      try {
+        navigator.share({ text: curMsg(t.getAttribute('data-key') || 'msg', t.value) }).catch(function (e) { if (!e || e.name !== 'AbortError') ACT.copy(); });
+      } catch (e) { ACT.copy(); }
+    },
     copy: function () {
       var t = document.getElementById('msg'), ts = document.getElementById('toast');
       function ok() { ts.textContent = 'Kopiert.'; }
-      try { navigator.clipboard.writeText(t.value).then(ok, function () { t.select(); ts.textContent = 'Text markiert, jetzt kopieren.'; }); } catch (e) { t.select(); ts.textContent = 'Text markiert, jetzt kopieren.'; }
+      var full = curMsg(t.getAttribute('data-key') || 'msg', t.value);
+      try { navigator.clipboard.writeText(full).then(ok, function () { t.select(); ts.textContent = 'Text markiert, jetzt kopieren.'; }); } catch (e) { t.select(); ts.textContent = 'Text markiert, jetzt kopieren.'; }
     },
     finish: function () {
-      DB.log.push({ t: Date.now(), before: D.strength, after: D.after || null, place: D.place, alone: D.alone === undefined ? null : D.alone, mode: D.mode || null, outcome: 'held', miss: D.miss || [], svn: D.svn === undefined ? null : D.svn, trig: D.trig || [] });
-      save(); N.note = ''; nEvent(true);
-      nLog(hhmm() + ' Urge ausgehalten, Stärke ' + D.strength + (D.after ? ' → ' + D.after : '') + (D.place ? ', ' + D.place : ''));
+      DB.log.push({ t: (D.lastT = whenT()), before: D.strength, after: D.after || null, place: D.place, alone: D.alone === undefined ? null : D.alone, mode: D.mode || null, outcome: 'held', miss: D.miss || [], svn: D.svn === undefined ? null : D.svn, trig: D.trig || [] });
+      save(); N.note = ''; nEvent(true, D.lastT); nLogLies(D.liesSel || []);
+      nLog(hhmm(D.lastT) + ' Urge ausgehalten, Stärke ' + D.strength + (D.after ? ' → ' + D.after : '') + (D.place ? ', ' + D.place : ''));
       stack = []; cur = 'end'; render();
     },
     zoneSave: zSave,
+    editTime: function (el) { D.edT = +el.dataset.t; D.edVal = ''; D.edMsg = ''; D.edMsgT = 0; render(); },
+    cancelTime: function () { D.edT = 0; D.edVal = ''; D.edMsg = ''; render(); },
+    saveTime: function (el) {
+      var i = document.getElementById('edtime'), v = i ? i.value : D.edVal, nt = v ? new Date(v).getTime() : NaN;
+      if (isNaN(nt)) { D.edMsg = 'Bitte Datum und Uhrzeit angeben.'; render(); return; }
+      if (nt > Date.now() + 60000) { D.edMsg = 'Die Zeit liegt in der Zukunft.'; render(); return; }
+      var msg = changeTime(+el.dataset.t, nt); D.edT = 0; D.edVal = ''; D.edMsg = msg; D.edMsgT = D.lastT === nt ? nt : nt; render();
+    },
+    evRetry: evRetry,
     nRetry: function () { N.histErr = ''; nLoadHist(); wpLoad(); render(); },
     addMiss: function () {
       var v = (D.newmiss || '').trim().slice(0, 40); if (!v) return;
@@ -1327,8 +1572,8 @@ details.more b { color: var(--fg); font-weight: 600; }
     },
     fallSave: function () {
       commitPlace();
-      DB.log.push({ t: Date.now(), outcome: 'fell', fp: D.fp || [], place: D.place || null, alone: D.alone === undefined ? null : D.alone, before: D.strength || null, svn: D.svn === undefined ? null : D.svn, trig: D.trig || [], miss: D.miss || [] });
-      save(); nEvent(false); nLog(hhmm() + ' Rückfall' + ((D.fp || []).length ? ': ' + D.fp.join(', ') : '')); nMarkFall(D.fp || []);
+      DB.log.push({ t: (D.lastT = whenT()), outcome: 'fell', fp: D.fp || [], place: D.place || null, alone: D.alone === undefined ? null : D.alone, before: D.strength || null, svn: D.svn === undefined ? null : D.svn, trig: D.trig || [], miss: D.miss || [] });
+      save(); nEvent(false, D.lastT); nLogLies(D.liesSel || []); nLog(hhmm(D.lastT) + ' Rückfall' + ((D.fp || []).length ? ': ' + D.fp.join(', ') : '')); nMarkFall(D.fp || []);
       if (truthsFor(D.liesSel).length) { stopTimer(); stack = []; cur = 'fallend'; render(); window.scrollTo(0, 0); } else home();
     }
   };
@@ -1368,4 +1613,3 @@ details.more b { color: var(--fg); font-weight: 600; }
 
 </body>
 </html>
-

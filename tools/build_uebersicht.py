@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+raise SystemExit("Public export disabled. Do not publish personal data from this repository.")
+
 """Erzeugt die Übersichtsseite (Momentaufnahme) aus zwei Notion-Abfrageergebnissen.
 
 Aufruf:

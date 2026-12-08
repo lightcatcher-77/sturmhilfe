@@ -3,10 +3,10 @@
 
 Aufruf: python3 tools/fetch_notion.py AUSGABEORDNER
 
-Der Zugangsschlüssel steht nicht im Code: Das Netzwerk der Umgebung setzt den Authorization-Header
-für api.notion.com selbst ein. Die Integration braucht nur Leserechte auf beide Datenbanken.
+Der Zugangsschlüssel steht nicht im Code: In GitHub Actions kommt er aus dem Secret NOTION_TOKEN
+(Umgebungsvariable), in einer Claude-Umgebung setzt das Netzwerk den Authorization-Header selbst ein. Die Integration braucht nur Leserechte auf beide Datenbanken.
 """
-import json, sys, pathlib, urllib.request
+import json, os, sys, pathlib, urllib.request
 
 TAGE_DS = "1080de9a-5751-46bd-ae0b-c1087d8047b9"      # Meine Recovery Zone
 GEDANKEN_DS = "eb11de36-ac3b-49ff-a832-271db0ecd1dd"  # Gedanken-Statistik
@@ -20,10 +20,12 @@ def query(ds):
         body = {"page_size": 100}
         if cursor:
             body["start_cursor"] = cursor
+        headers = {"Notion-Version": "2025-09-03", "Content-Type": "application/json"}
+        if os.environ.get("NOTION_TOKEN"):
+            headers["Authorization"] = "Bearer " + os.environ["NOTION_TOKEN"]
         req = urllib.request.Request(
             f"https://api.notion.com/v1/data_sources/{ds}/query",
-            data=json.dumps(body).encode(), method="POST",
-            headers={"Notion-Version": "2025-09-03", "Content-Type": "application/json"})
+            data=json.dumps(body).encode(), method="POST", headers=headers)
         with urllib.request.urlopen(req, timeout=60) as r:
             d = json.load(r)
         out += d["results"]

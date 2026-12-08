@@ -1,0 +1,68 @@
+name: GitHub Pages
+
+# Baut die App und die persönliche Übersicht und veröffentlicht beides auf GitHub Pages.
+# Die Übersicht wird nur hier gebaut und nie ins Repo gelegt. Ihr Pfad steht im
+# Secret UEBERSICHT_PFAD, der Notion-Schlüssel (nur Leserechte) im Secret NOTION_TOKEN.
+# Fehlt eines davon, wird nur die App veröffentlicht.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *"   # 03:00 Uhr Berlin (Winterzeit), im Sommer 04:00 Uhr
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write   # um das Seiten-Paket nach dem Veröffentlichen zu löschen
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: App zusammenstellen
+        run: |
+          mkdir _site
+          cp index.html wireframe.html apple-touch-icon.png icon-1024.png icon.svg jesus.jpg Jesus.png _site/
+          touch _site/.nojekyll
+
+      - name: Übersicht bauen
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          PFAD: ${{ secrets.UEBERSICHT_PFAD }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$PFAD" ]; then
+            echo "Secrets fehlen, Übersicht wird übersprungen."
+            exit 0
+          fi
+          python3 tools/fetch_notion.py "$RUNNER_TEMP/notion"
+          python3 tools/build_uebersicht.py "$RUNNER_TEMP/notion/tage.json" "$RUNNER_TEMP/notion/gedanken.json" \
+            "_site/u/$PFAD/index.html" --today "$(TZ=Europe/Berlin date +%F)"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Seiten-Paket löschen
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[].id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
+          done

@@ -19,4 +19,5 @@ Web-App für den Akutmoment bei einem Urge. Ablauf in drei Phasen (Erkennen, Ver
 - Wenn ich gefallen bin: Scham, Christus, Rechenschaft, Mitgefühl
 
 ## Persönliche Übersicht
-Persönliche Übersichten werden nicht auf GitHub Pages veröffentlicht.
+- Wird täglich vom Workflow `.github/workflows/pages.yml` gebaut (`tools/fetch_notion.py` liest Notion, `tools/build_uebersicht.py` erzeugt die Seite aus `tools/uebersicht_template.html`) und direkt auf GitHub Pages veröffentlicht. Die Seite selbst liegt nicht im Repo, ihr Pfad wird nirgends im Repo genannt.
+- Benötigte Secrets: `NOTION_TOKEN` (Notion-Integration mit Leserechten auf beide Datenbanken) und `UEBERSICHT_PFAD`. In den Pages-Einstellungen muss als Quelle „GitHub Actions“ gewählt sein.

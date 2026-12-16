@@ -9,7 +9,13 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 2 * * *"   # 03:00 Uhr Berlin (Winterzeit), im Sommer 04:00 Uhr
+    # GitHub startet geplante Läufe zur vollen Stunde oft erst viele Stunden später
+    # (hier regelmäßig erst am Nachmittag). Darum mehrere Zeitpunkte abseits der
+    # vollen Stunde: der erste, der durchkommt, aktualisiert die Seite, spätere
+    # Läufe bauen sie nur erneut mit dem gleichen Stand.
+    - cron: "17 1 * * *"   # 02:17 Uhr Berlin (Winterzeit)
+    - cron: "47 3 * * *"   # 04:47 Uhr Berlin
+    - cron: "37 5 * * *"   # 06:37 Uhr Berlin
   workflow_dispatch:
 
 permissions:

@@ -7,59 +7,59 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1F173B021434A1BC8DABB43E /* Newsreader-Italic.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = C352C6A38B6EC900B6AFAFDD /* Newsreader-Italic.woff2 */; };
-		4268254EBBCC5EBCC1C42382 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270E0745FBBE80D9BFA9BE9B /* WebView.swift */; };
-		640D537B91314E620918688E /* SturmbrecherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20017F3D2C4306367431199D /* SturmbrecherUITests.swift */; };
-		6C427C400069DAFFC9F30139 /* SturmbrecherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF396F8EB2FEE9D9CFD40C15 /* SturmbrecherApp.swift */; };
-		6C9B0F6A4C9EC1516A8EF7CF /* Newsreader.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = D929FD18B3C3432F08B5D6FF /* Newsreader.woff2 */; };
-		706D3A4437DFD2B9579787FD /* Speicher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60DFE95566F2A9ABC39A0A12 /* Speicher.swift */; };
-		7EDCCE8D99FD08E998ADF27E /* OFL-InstrumentSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0A8E2FEA61F96052CA44E30D /* OFL-InstrumentSans.txt */; };
-		AB2FB3552C0BB45EFC5C43D4 /* Bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = 072B458F73A1F5A86AEB78A2 /* Bridge.js */; };
-		BF56A8A631522D5ACA49534F /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = B1EB934C16C2E191AC276106 /* index.html */; };
-		BF67D25AF768FB19001EF57F /* InstrumentSans.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = DFC6D088C8A1675BBDFDDF88 /* InstrumentSans.woff2 */; };
-		C24014DCDF6581A353D7A69C /* jesus.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8C64D86F9B5CBB49E16DA6B5 /* jesus.jpg */; };
-		ED01F1EF3D4082D009B9B9E9 /* OFL-Newsreader.txt in Resources */ = {isa = PBXBuildFile; fileRef = FBF711824BF60D1DEE27898B /* OFL-Newsreader.txt */; };
-		F04369F62150409CCD1660FD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 523EC4C1FD5CCC3103EE4715 /* Assets.xcassets */; };
+		220EABD1D4B4189EAB5DFE6C /* OFL-Newsreader.txt in Resources */ = {isa = PBXBuildFile; fileRef = 45EDE4102BAD2109EDF12706 /* OFL-Newsreader.txt */; };
+		28607396E7BFEF43DC551603 /* Newsreader.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 1BE81621EBAB88F2B2D5E581 /* Newsreader.woff2 */; };
+		29EE44BB9979E320D3FC3E6E /* SturmbrecherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9508BAF37A2677DAECD5D38 /* SturmbrecherUITests.swift */; };
+		2EE88770F9BA85C06BBB4144 /* jesus.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 29A89700F9F6A23958A5E0CA /* jesus.jpg */; };
+		4EEF9F31A6C592C9EF9B4E92 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = C94C11D95D439FFBE83445C0 /* index.html */; };
+		50637E53D404E67546FA41DF /* SturmbrecherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94443B81C3621AFACFC47F68 /* SturmbrecherApp.swift */; };
+		7785DAFA5178A9F3792D62D9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 71B6F4C6EAB6EC75B6F44F6E /* Assets.xcassets */; };
+		A5C9A1209A42FE9E830105A4 /* Newsreader-Italic.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 38EBC982FD5FF5C8715EEEB8 /* Newsreader-Italic.woff2 */; };
+		BF1B46135DA111EB2F0C42EB /* InstrumentSans.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 02625EE881EC5076C9EA7042 /* InstrumentSans.woff2 */; };
+		CF332E46DF8037A34A33B162 /* Bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = 97C6AAC23DA7EB02272B724C /* Bridge.js */; };
+		D5B949E69C15E67794DC8118 /* Speicher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90D0EC44267FF5A0F97474 /* Speicher.swift */; };
+		E971F08F847D938E5CFC4A95 /* OFL-InstrumentSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = E20354557869160CA25BBE6A /* OFL-InstrumentSans.txt */; };
+		FAC94F470D3800E2ED00B2D4 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4DF853C06F98A5A7AA1FA4E /* WebView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		BD60AA35C6C73B3D101474D9 /* PBXContainerItemProxy */ = {
+		B78C10AC25307A4D4DDD0D67 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = E9154D20194F99E3A6EC4002 /* Project object */;
+			containerPortal = 99A283DAE509211B6A7534D4 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 70870A6B101624C40194B9FF;
+			remoteGlobalIDString = 9F98110F1168FB745C9FB594;
 			remoteInfo = Sturmbrecher;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		072B458F73A1F5A86AEB78A2 /* Bridge.js */ = {isa = PBXFileReference; includeInIndex = 1; path = Bridge.js; sourceTree = "<group>"; };
-		0A8E2FEA61F96052CA44E30D /* OFL-InstrumentSans.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "OFL-InstrumentSans.txt"; sourceTree = "<group>"; };
-		20017F3D2C4306367431199D /* SturmbrecherUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SturmbrecherUITests.swift; sourceTree = "<group>"; };
-		270E0745FBBE80D9BFA9BE9B /* WebView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
-		276B837C4E100D755491D739 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		523EC4C1FD5CCC3103EE4715 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		60DFE95566F2A9ABC39A0A12 /* Speicher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Speicher.swift; sourceTree = "<group>"; };
-		6BD888D69B199AF9E70747CC /* Sturmbrecher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sturmbrecher.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		79352A502C11D38F9CBF29D9 /* SturmbrecherUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SturmbrecherUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8C64D86F9B5CBB49E16DA6B5 /* jesus.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = jesus.jpg; sourceTree = "<group>"; };
-		AF396F8EB2FEE9D9CFD40C15 /* SturmbrecherApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SturmbrecherApp.swift; sourceTree = "<group>"; };
-		B1EB934C16C2E191AC276106 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; path = index.html; sourceTree = "<group>"; };
-		C352C6A38B6EC900B6AFAFDD /* Newsreader-Italic.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = "Newsreader-Italic.woff2"; sourceTree = "<group>"; };
-		D929FD18B3C3432F08B5D6FF /* Newsreader.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = Newsreader.woff2; sourceTree = "<group>"; };
-		DFC6D088C8A1675BBDFDDF88 /* InstrumentSans.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = InstrumentSans.woff2; sourceTree = "<group>"; };
-		FBF711824BF60D1DEE27898B /* OFL-Newsreader.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "OFL-Newsreader.txt"; sourceTree = "<group>"; };
+		02625EE881EC5076C9EA7042 /* InstrumentSans.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = InstrumentSans.woff2; sourceTree = "<group>"; };
+		1BE81621EBAB88F2B2D5E581 /* Newsreader.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = Newsreader.woff2; sourceTree = "<group>"; };
+		29A89700F9F6A23958A5E0CA /* jesus.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = jesus.jpg; sourceTree = "<group>"; };
+		336B2C9D2A463C581D313426 /* Sturmbrecher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sturmbrecher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		38EBC982FD5FF5C8715EEEB8 /* Newsreader-Italic.woff2 */ = {isa = PBXFileReference; includeInIndex = 1; path = "Newsreader-Italic.woff2"; sourceTree = "<group>"; };
+		45EDE4102BAD2109EDF12706 /* OFL-Newsreader.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "OFL-Newsreader.txt"; sourceTree = "<group>"; };
+		71B6F4C6EAB6EC75B6F44F6E /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		81412E99AE17AFC6C7C09AF6 /* SturmbrecherUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SturmbrecherUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F90D0EC44267FF5A0F97474 /* Speicher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Speicher.swift; sourceTree = "<group>"; };
+		91C5A79951ADEBCE189BC08A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		94443B81C3621AFACFC47F68 /* SturmbrecherApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SturmbrecherApp.swift; sourceTree = "<group>"; };
+		97C6AAC23DA7EB02272B724C /* Bridge.js */ = {isa = PBXFileReference; includeInIndex = 1; path = Bridge.js; sourceTree = "<group>"; };
+		A9508BAF37A2677DAECD5D38 /* SturmbrecherUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SturmbrecherUITests.swift; sourceTree = "<group>"; };
+		B4DF853C06F98A5A7AA1FA4E /* WebView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
+		C94C11D95D439FFBE83445C0 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; path = index.html; sourceTree = "<group>"; };
+		E20354557869160CA25BBE6A /* OFL-InstrumentSans.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "OFL-InstrumentSans.txt"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		434267E85E1618A157A70384 /* Frameworks */ = {
+		45846F5AD3195EB8210A7B7F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A0A874729E4190DCEE44C651 /* Frameworks */ = {
+		46705C026B89EEF262BB2B9F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -69,81 +69,81 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		6742A7E294E46CB0C783652C /* SturmbrecherUITests */ = {
+		212279C7D5C83A65E45179CE /* SturmbrecherUITests */ = {
 			isa = PBXGroup;
 			children = (
-				20017F3D2C4306367431199D /* SturmbrecherUITests.swift */,
+				A9508BAF37A2677DAECD5D38 /* SturmbrecherUITests.swift */,
 			);
 			name = SturmbrecherUITests;
 			path = SturmbrecherUITests;
 			sourceTree = "<group>";
 		};
-		74C240E716B6E8BB821F787A /* Sturmbrecher */ = {
+		5FF0775E49B90B76ECEEFF96 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AF396F8EB2FEE9D9CFD40C15 /* SturmbrecherApp.swift */,
-				270E0745FBBE80D9BFA9BE9B /* WebView.swift */,
-				60DFE95566F2A9ABC39A0A12 /* Speicher.swift */,
-				072B458F73A1F5A86AEB78A2 /* Bridge.js */,
-				523EC4C1FD5CCC3103EE4715 /* Assets.xcassets */,
-				95F38A9EE7B822F37C120359 /* Fonts */,
+				336B2C9D2A463C581D313426 /* Sturmbrecher.app */,
+				81412E99AE17AFC6C7C09AF6 /* SturmbrecherUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		74A59DD47CCE4F381A38634D /* Sturmbrecher */ = {
+			isa = PBXGroup;
+			children = (
+				94443B81C3621AFACFC47F68 /* SturmbrecherApp.swift */,
+				B4DF853C06F98A5A7AA1FA4E /* WebView.swift */,
+				8F90D0EC44267FF5A0F97474 /* Speicher.swift */,
+				97C6AAC23DA7EB02272B724C /* Bridge.js */,
+				71B6F4C6EAB6EC75B6F44F6E /* Assets.xcassets */,
+				819398140279EAE3A162A6F7 /* Fonts */,
 			);
 			name = Sturmbrecher;
 			path = Sturmbrecher;
 			sourceTree = "<group>";
 		};
-		7C2E0DBB1A40622F7C92F14C /* Web-App (Repo) */ = {
+		819398140279EAE3A162A6F7 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				B1EB934C16C2E191AC276106 /* index.html */,
-				8C64D86F9B5CBB49E16DA6B5 /* jesus.jpg */,
-			);
-			name = "Web-App (Repo)";
-			path = ..;
-			sourceTree = "<group>";
-		};
-		95F38A9EE7B822F37C120359 /* Fonts */ = {
-			isa = PBXGroup;
-			children = (
-				DFC6D088C8A1675BBDFDDF88 /* InstrumentSans.woff2 */,
-				C352C6A38B6EC900B6AFAFDD /* Newsreader-Italic.woff2 */,
-				D929FD18B3C3432F08B5D6FF /* Newsreader.woff2 */,
-				0A8E2FEA61F96052CA44E30D /* OFL-InstrumentSans.txt */,
-				FBF711824BF60D1DEE27898B /* OFL-Newsreader.txt */,
+				02625EE881EC5076C9EA7042 /* InstrumentSans.woff2 */,
+				38EBC982FD5FF5C8715EEEB8 /* Newsreader-Italic.woff2 */,
+				1BE81621EBAB88F2B2D5E581 /* Newsreader.woff2 */,
+				E20354557869160CA25BBE6A /* OFL-InstrumentSans.txt */,
+				45EDE4102BAD2109EDF12706 /* OFL-Newsreader.txt */,
 			);
 			name = Fonts;
 			path = Fonts;
 			sourceTree = "<group>";
 		};
-		D444D7D698A3396ED55E379B /* Products */ = {
+		DFC73C88256FBBB2616128C2 /* Web-App (Repo) */ = {
 			isa = PBXGroup;
 			children = (
-				6BD888D69B199AF9E70747CC /* Sturmbrecher.app */,
-				79352A502C11D38F9CBF29D9 /* SturmbrecherUITests.xctest */,
+				C94C11D95D439FFBE83445C0 /* index.html */,
+				29A89700F9F6A23958A5E0CA /* jesus.jpg */,
 			);
-			name = Products;
+			name = "Web-App (Repo)";
+			path = ..;
 			sourceTree = "<group>";
 		};
-		EDE611AB58C2AAC8200C5C13 = {
+		FEA5570E403FA7841177573F = {
 			isa = PBXGroup;
 			children = (
-				D444D7D698A3396ED55E379B /* Products */,
-				74C240E716B6E8BB821F787A /* Sturmbrecher */,
-				7C2E0DBB1A40622F7C92F14C /* Web-App (Repo) */,
-				6742A7E294E46CB0C783652C /* SturmbrecherUITests */,
+				5FF0775E49B90B76ECEEFF96 /* Products */,
+				74A59DD47CCE4F381A38634D /* Sturmbrecher */,
+				DFC73C88256FBBB2616128C2 /* Web-App (Repo) */,
+				212279C7D5C83A65E45179CE /* SturmbrecherUITests */,
 			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		70870A6B101624C40194B9FF /* Sturmbrecher */ = {
+		9F98110F1168FB745C9FB594 /* Sturmbrecher */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2FD46F3AC7DAE4DB3ADB5CB8 /* Build configuration list for PBXNativeTarget "Sturmbrecher" */;
+			buildConfigurationList = 8C010003B71FDC3FE3B62C12 /* Build configuration list for PBXNativeTarget "Sturmbrecher" */;
 			buildPhases = (
-				67852CD30A4751421BFDB064 /* Sources */,
-				A0A874729E4190DCEE44C651 /* Frameworks */,
-				4DFF7C4F105EEDAF6A7F7A2E /* Resources */,
+				AE7B27D02B3E48BF01CF81B7 /* Sources */,
+				45846F5AD3195EB8210A7B7F /* Frameworks */,
+				77B6B4FDC3AD613D3FFE880D /* Resources */,
 			);
 			buildRules = (
 			);
@@ -151,42 +151,42 @@
 			);
 			name = Sturmbrecher;
 			productName = Sturmbrecher;
-			productReference = 6BD888D69B199AF9E70747CC /* Sturmbrecher.app */;
+			productReference = 336B2C9D2A463C581D313426 /* Sturmbrecher.app */;
 			productType = "com.apple.product-type.application";
 		};
-		921B416BCBE641DB6D3B6DF3 /* SturmbrecherUITests */ = {
+		AC9EA416BCE2A74412F99592 /* SturmbrecherUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D3C3B84819F543D3F61F3D64 /* Build configuration list for PBXNativeTarget "SturmbrecherUITests" */;
+			buildConfigurationList = C5CE9DE362EF21F3C13D93BD /* Build configuration list for PBXNativeTarget "SturmbrecherUITests" */;
 			buildPhases = (
-				459C309F2D79A344B57A0075 /* Sources */,
-				434267E85E1618A157A70384 /* Frameworks */,
-				C43E1724BE327EB86FF52FB6 /* Resources */,
+				19113F08C7EF0BDD8A7A6BCB /* Sources */,
+				46705C026B89EEF262BB2B9F /* Frameworks */,
+				CB7ECCA7667A94CD3F394CB7 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				720009BC19EB1AAE2188A8B3 /* PBXTargetDependency */,
+				34BF96B671CDBA86DCC187F1 /* PBXTargetDependency */,
 			);
 			name = SturmbrecherUITests;
 			productName = SturmbrecherUITests;
-			productReference = 79352A502C11D38F9CBF29D9 /* SturmbrecherUITests.xctest */;
+			productReference = 81412E99AE17AFC6C7C09AF6 /* SturmbrecherUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		E9154D20194F99E3A6EC4002 /* Project object */ = {
+		99A283DAE509211B6A7534D4 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					921B416BCBE641DB6D3B6DF3 = {
-						TestTargetID = 70870A6B101624C40194B9FF;
+					AC9EA416BCE2A74412F99592 = {
+						TestTargetID = 9F98110F1168FB745C9FB594;
 					};
 				};
 			};
-			buildConfigurationList = AE10B8AFDBE95F3C9B7CFE88 /* Build configuration list for PBXProject "Sturmbrecher" */;
+			buildConfigurationList = E6DD3069BBAC6FC6E23F56E4 /* Build configuration list for PBXProject "Sturmbrecher" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = de;
 			hasScannedForEncodings = 0;
@@ -194,37 +194,37 @@
 				de,
 				Base,
 			);
-			mainGroup = EDE611AB58C2AAC8200C5C13;
+			mainGroup = FEA5570E403FA7841177573F;
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 100;
-			productRefGroup = D444D7D698A3396ED55E379B /* Products */;
+			productRefGroup = 5FF0775E49B90B76ECEEFF96 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				70870A6B101624C40194B9FF /* Sturmbrecher */,
-				921B416BCBE641DB6D3B6DF3 /* SturmbrecherUITests */,
+				9F98110F1168FB745C9FB594 /* Sturmbrecher */,
+				AC9EA416BCE2A74412F99592 /* SturmbrecherUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		4DFF7C4F105EEDAF6A7F7A2E /* Resources */ = {
+		77B6B4FDC3AD613D3FFE880D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AB2FB3552C0BB45EFC5C43D4 /* Bridge.js in Resources */,
-				F04369F62150409CCD1660FD /* Assets.xcassets in Resources */,
-				BF67D25AF768FB19001EF57F /* InstrumentSans.woff2 in Resources */,
-				1F173B021434A1BC8DABB43E /* Newsreader-Italic.woff2 in Resources */,
-				6C9B0F6A4C9EC1516A8EF7CF /* Newsreader.woff2 in Resources */,
-				7EDCCE8D99FD08E998ADF27E /* OFL-InstrumentSans.txt in Resources */,
-				ED01F1EF3D4082D009B9B9E9 /* OFL-Newsreader.txt in Resources */,
-				BF56A8A631522D5ACA49534F /* index.html in Resources */,
-				C24014DCDF6581A353D7A69C /* jesus.jpg in Resources */,
+				CF332E46DF8037A34A33B162 /* Bridge.js in Resources */,
+				7785DAFA5178A9F3792D62D9 /* Assets.xcassets in Resources */,
+				BF1B46135DA111EB2F0C42EB /* InstrumentSans.woff2 in Resources */,
+				A5C9A1209A42FE9E830105A4 /* Newsreader-Italic.woff2 in Resources */,
+				28607396E7BFEF43DC551603 /* Newsreader.woff2 in Resources */,
+				E971F08F847D938E5CFC4A95 /* OFL-InstrumentSans.txt in Resources */,
+				220EABD1D4B4189EAB5DFE6C /* OFL-Newsreader.txt in Resources */,
+				4EEF9F31A6C592C9EF9B4E92 /* index.html in Resources */,
+				2EE88770F9BA85C06BBB4144 /* jesus.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C43E1724BE327EB86FF52FB6 /* Resources */ = {
+		CB7ECCA7667A94CD3F394CB7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -234,48 +234,37 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		459C309F2D79A344B57A0075 /* Sources */ = {
+		19113F08C7EF0BDD8A7A6BCB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				640D537B91314E620918688E /* SturmbrecherUITests.swift in Sources */,
+				29EE44BB9979E320D3FC3E6E /* SturmbrecherUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		67852CD30A4751421BFDB064 /* Sources */ = {
+		AE7B27D02B3E48BF01CF81B7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6C427C400069DAFFC9F30139 /* SturmbrecherApp.swift in Sources */,
-				4268254EBBCC5EBCC1C42382 /* WebView.swift in Sources */,
-				706D3A4437DFD2B9579787FD /* Speicher.swift in Sources */,
+				50637E53D404E67546FA41DF /* SturmbrecherApp.swift in Sources */,
+				FAC94F470D3800E2ED00B2D4 /* WebView.swift in Sources */,
+				D5B949E69C15E67794DC8118 /* Speicher.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		720009BC19EB1AAE2188A8B3 /* PBXTargetDependency */ = {
+		34BF96B671CDBA86DCC187F1 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = Sturmbrecher;
-			target = 70870A6B101624C40194B9FF /* Sturmbrecher */;
-			targetProxy = BD60AA35C6C73B3D101474D9 /* PBXContainerItemProxy */;
+			target = 9F98110F1168FB745C9FB594 /* Sturmbrecher */;
+			targetProxy = B78C10AC25307A4D4DDD0D67 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		198B1FBA5D109E8D43F7CB94 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher.uitests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = Sturmbrecher;
-			};
-			name = Release;
-		};
-		7233F4D138A0C9F1490BB5A2 /* Release */ = {
+		0E93323F50167973EEC72951 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -325,6 +314,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -332,7 +322,69 @@
 			};
 			name = Release;
 		};
-		7A114730853EF3A82AD9EC72 /* Debug */ = {
+		431F09ED6EAE2E79CEF0A090 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Sturmbrecher;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		46BF72FDA3AEC6E69B069081 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Sturmbrecher;
+			};
+			name = Release;
+		};
+		5DB42E56D4E2B074584C6248 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Sturmbrecher;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		B247FB6147873688B7F23C4D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -389,6 +441,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -396,57 +449,16 @@
 			};
 			name = Debug;
 		};
-		8C681043CA8D437E6BC3E98D /* Release */ = {
+		D70A2E95BA90432237C441B4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Sturmbrecher;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Release;
-		};
-		AA18FB8E0B90EC4548BB5656 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Sturmbrecher;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		F2F9E0CF76623D44ABEABD75 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.lightcatcher77.sturmbrecher.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_TARGET_NAME = Sturmbrecher;
@@ -456,34 +468,34 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2FD46F3AC7DAE4DB3ADB5CB8 /* Build configuration list for PBXNativeTarget "Sturmbrecher" */ = {
+		8C010003B71FDC3FE3B62C12 /* Build configuration list for PBXNativeTarget "Sturmbrecher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8C681043CA8D437E6BC3E98D /* Release */,
-				AA18FB8E0B90EC4548BB5656 /* Debug */,
+				5DB42E56D4E2B074584C6248 /* Release */,
+				431F09ED6EAE2E79CEF0A090 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AE10B8AFDBE95F3C9B7CFE88 /* Build configuration list for PBXProject "Sturmbrecher" */ = {
+		C5CE9DE362EF21F3C13D93BD /* Build configuration list for PBXNativeTarget "SturmbrecherUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				7A114730853EF3A82AD9EC72 /* Debug */,
-				7233F4D138A0C9F1490BB5A2 /* Release */,
+				46BF72FDA3AEC6E69B069081 /* Release */,
+				D70A2E95BA90432237C441B4 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D3C3B84819F543D3F61F3D64 /* Build configuration list for PBXNativeTarget "SturmbrecherUITests" */ = {
+		E6DD3069BBAC6FC6E23F56E4 /* Build configuration list for PBXProject "Sturmbrecher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				198B1FBA5D109E8D43F7CB94 /* Release */,
-				F2F9E0CF76623D44ABEABD75 /* Debug */,
+				B247FB6147873688B7F23C4D /* Debug */,
+				0E93323F50167973EEC72951 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = E9154D20194F99E3A6EC4002 /* Project object */;
+	rootObject = 99A283DAE509211B6A7534D4 /* Project object */;
 }

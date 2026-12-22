@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "70870A6B101624C40194B9FF"
+               BlueprintIdentifier = "9F98110F1168FB745C9FB594"
                BuildableName = "Sturmbrecher.app"
                BlueprintName = "Sturmbrecher"
                ReferencedContainer = "container:Sturmbrecher.xcodeproj">
@@ -28,7 +28,7 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "921B416BCBE641DB6D3B6DF3"
+               BlueprintIdentifier = "AC9EA416BCE2A74412F99592"
                BuildableName = "SturmbrecherUITests.xctest"
                BlueprintName = "SturmbrecherUITests"
                ReferencedContainer = "container:Sturmbrecher.xcodeproj">
@@ -46,7 +46,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "921B416BCBE641DB6D3B6DF3"
+               BlueprintIdentifier = "AC9EA416BCE2A74412F99592"
                BuildableName = "SturmbrecherUITests.xctest"
                BlueprintName = "SturmbrecherUITests"
                ReferencedContainer = "container:Sturmbrecher.xcodeproj">

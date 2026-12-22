@@ -20,13 +20,13 @@ final class SturmbrecherUITests: XCTestCase {
         feld.tap()
         feld.typeText("Testpunkt")
         tippe(app, "Hinzufügen")
-        XCTAssertTrue(app.staticTexts["Testpunkt"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Testpunkt"].waitForExistence(timeout: 10), app.debugDescription)
         foto("3-Plan")
 
         app.terminate()
         app.launch()
         tippe(app, "Mein Plan")
-        XCTAssertTrue(app.staticTexts["Testpunkt"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Testpunkt"].waitForExistence(timeout: 10), app.debugDescription)
     }
 
     @MainActor

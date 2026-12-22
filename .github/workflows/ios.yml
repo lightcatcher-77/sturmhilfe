@@ -1,0 +1,36 @@
+name: iOS-App
+
+# Baut die iOS-App und lässt den Test im iPhone-Simulator laufen. Veröffentlicht nichts.
+on:
+  push:
+    paths: ["ios/**", "index.html", "jesus.jpg", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen und testen
+        run: |
+          xcodebuild -version
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][-1].udid')
+          xcodebuild test -project ios/Sturmbrecher.xcodeproj -scheme Sturmbrecher \
+            -destination "id=$ID" -resultBundlePath "$RUNNER_TEMP/ergebnis.xcresult" CODE_SIGNING_ALLOWED=NO
+      - name: Datei mit dem gesicherten Stand prüfen
+        run: |
+          ORDNER=$(xcrun simctl get_app_container booted io.github.lightcatcher77.sturmbrecher data)
+          jq -e '.plan | index("Testpunkt")' "$ORDNER/Library/Application Support/sturmbrecher.json"
+      - name: Bildschirmfotos herausziehen
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/ergebnis.xcresult" --output-path "$RUNNER_TEMP/bilder"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bildschirmfotos
+          path: ${{ runner.temp }}/bilder
+          retention-days: 7

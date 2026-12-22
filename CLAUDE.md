@@ -9,6 +9,9 @@ Die App liegt in `index.html` und zusätzlich als drei veröffentlichte Claude-A
 
 Vorgehen: Artefakt mit `Artifact read` lesen, die gleichen Änderungen auf die gespeicherte Datei anwenden (Live und Demo unterscheiden sich von `index.html` nur im Wrapper, bei Demo zusätzlich in den Stellen mit `MEM`, `if (false)` und der Lügenliste), Syntax mit `node --check` prüfen und unter derselben URL veröffentlichen.
 
+## iPhone-App
+`ios/Sturmbrecher.xcodeproj` bindet `index.html` und `jesus.jpg` direkt ein. Die Stellen mit `NATIVE` in `index.html` gehören zur iPhone-App und dürfen beim Abgleich mit dem Live-Artefakt nicht verloren gehen. Neue Texte zu Notion oder Claude dort mit `NATIVE` ausblenden. Aufbau und offene Punkte stehen in `ios/README.md`.
+
 ## GitHub Pages
 Die GitHub Page (`https://lightcatcher-77.github.io/sturmhilfe/`) muss aktuell nicht aktualisiert werden. Kein Merge nach `main`, kein Pull Request und kein Hinweis darauf nötig, nur wenn ausdrücklich verlangt. Maßgeblich sind zurzeit die Artefakte; `index.html` im Repo wird trotzdem mitgepflegt.
 

@@ -279,6 +279,7 @@ details.more b { color: var(--fg); font-weight: 600; }
 <script>
 (function () {
   var K = 'sturmhilfe.v1';
+  var NATIVE = !!window.STURMBRECHER_NATIVE; // iOS-App (ios/): ohne Notion und Claude, siehe ios/README.md
   var DEFAULT_MSG = 'Ich habe gerade einen starken Urge. Ich bleibe dran und habe dir Bescheid gesagt. Bitte bete für mich 🙏🏼';
   var FALL_MSG = 'Ich bin gefallen. Ich verstecke mich nicht und sage dir deshalb Bescheid. Bitte bete für mich 🙏🏼';
   var DB = { why: '', plan: ['Stille Zeit', 'Spazieren gehen, Tageslicht', 'Einen Freund anrufen'], log: [], msg: DEFAULT_MSG, fmsg: FALL_MSG, places: [], bubbles: ['Sicherheit bieten'], trig: [], miss: [], lies: [], truths: {}, cbi: ['', '', '', ''] };
@@ -544,6 +545,7 @@ details.more b { color: var(--fg); font-weight: 600; }
   }
   // Zeigt, solange ein Ereignis noch nicht in Notion steht, einen Hinweis (nicht schließen), und bei endgültigem Scheitern den Grund mit Knopf zum erneuten Senden.
   function evStatus() {
+    if (NATIVE) return '';
     var p = (DB.pend || []).length, f = (DB.failed || []).length, out = '';
     if (p) out += '<p class="note" role="status">' + (p === 1 ? 'Ein Eintrag wird' : p + ' Einträge werden') + ' noch nach Notion geschrieben. Bitte schließe die App erst, wenn dieser Hinweis verschwunden ist.' + (N.evErr ? ' Letzter Fehler: ' + esc(N.evErr) : '') + '</p>';
     if (f) out += '<div class="card stack"><p class="note" role="status">' + (f === 1 ? 'Ein Eintrag konnte' : f + ' Einträge konnten') + ' nicht nach Notion geschrieben werden' + (DB.failed[f - 1].err ? ': ' + esc(DB.failed[f - 1].err) : '.') + '</p><button class="btn ghost small" data-act="evRetry" style="width:auto">Erneut senden</button></div>';
@@ -638,7 +640,7 @@ details.more b { color: var(--fg); font-weight: 600; }
     e.t = newT;
     if (D.lastT === oldT) D.lastT = newT;
     var pend = (DB.pend || []).filter(function (x) { return x.t === oldT; })[0];
-    if (pend) { pend.t = newT; Object.assign(pend.p, evTimeProps(held, newT)); save(); return 'Uhrzeit geändert. Der Eintrag ist noch nicht in Notion und wird mit der neuen Zeit geschrieben.'; }
+    if (pend) { pend.t = newT; Object.assign(pend.p, evTimeProps(held, newT)); save(); return NATIVE ? 'Uhrzeit geändert.' : 'Uhrzeit geändert. Der Eintrag ist noch nicht in Notion und wird mit der neuen Zeit geschrieben.'; }
     save();
     if (e.nid && N.mcp) {
       N.mcp.callTool('Notion', 'notion-update-page', { page_id: e.nid, command: 'update_properties', properties: evTimeProps(held, newT) }, { cache: false })
@@ -646,7 +648,7 @@ details.more b { color: var(--fg); font-weight: 600; }
           function (er) { D.edMsg = 'In der App geändert, in Notion nicht: ' + nErr(er); D.edMsgT = newT; render(); });
       return 'Uhrzeit geändert, Notion wird aktualisiert …';
     }
-    return 'Uhrzeit in der App geändert. Dieser Eintrag ist in Notion nicht verknüpft, dort bitte selbst anpassen.';
+    return NATIVE ? 'Uhrzeit geändert.' : 'Uhrzeit in der App geändert. Dieser Eintrag ist in Notion nicht verknüpft, dort bitte selbst anpassen.';
   }
   try { if (window.claude && claude.use) claude.use('mcp').then(function (m) { if (m) { N.mcp = m; nLoadHist(); wpLoad(); flushEv(); flushLies(); } else { N.off = true; if (cur === 'home') render(); } }, function () {}); } catch (e) {}
 
@@ -761,7 +763,7 @@ details.more b { color: var(--fg); font-weight: 600; }
       '<div class="foot">' +
       '<button class="btn" data-act="start">Ich spüre einen Urge</button>' +
       '<div class="seg"><button class="btn ghost small" data-go="fall" style="width:100%">Ich bin gefallen</button><button class="btn ghost small" data-go="hist" style="width:100%">Verlauf' + (n ? ' (' + n + ')' : '') + '</button></div>' +
-      '<button class="btn ghost small" data-go="zone" style="width:100%">Recovery Zone eintragen</button>' +
+      (NATIVE ? '' : '<button class="btn ghost small" data-go="zone" style="width:100%">Recovery Zone eintragen</button>') +
       '<div class="seg"><button class="btn ghost small" data-act="whyHome" style="width:100%">Mein Warum</button><button class="btn ghost small" data-act="planHome" style="width:100%">Mein Plan</button></div>' +
       '<button class="link" data-go="res">Grundlagen verstehen</button>' +
       '</div>';
@@ -1046,7 +1048,7 @@ details.more b { color: var(--fg); font-weight: 600; }
   try { if (window.claude && claude.use) claude.use('sample').then(function (s) { TR.sample = s || null; }, function () {}); } catch (e) {}
   function trRender() { if (cur === 'place' || cur === 'fall' || cur === 'lies') render(); }
   function trGen(lie) {
-    if (!TR.sample) return;
+    if (!TR.sample) { if (NATIVE) { D.tr = { lie: lie, text: '', busy: false, err: '' }; trRender(); } return; }
     D.tr = { lie: lie, text: '', busy: true, err: '' };
     trRender();
     var ex = ['Nur dieses eine Mal', 'Ich bin eh schon gescheitert', 'Es merkt ja keiner'].map(function (k) { return 'Lüge: ' + k + '\nWahrheit: ' + LIE_TRUTHS[k]; }).join('\n\n');
@@ -1066,7 +1068,7 @@ details.more b { color: var(--fg); font-weight: 600; }
     return '<div class="card stack"><p class="note" style="margin:0">Wahrheit zu</p><p class="serif" style="font-size:19px;line-height:1.3;margin:0">„' + esc(t.lie) + '“</p>' +
       (t.busy ? '<p class="note">Claude schreibt eine Wahrheit …</p>' : '<textarea id="trtxt" style="min-height:110px" placeholder="Die Wahrheit ist …" aria-label="Wahrheit zu: ' + esc(t.lie) + '">' + esc(t.text) + '</textarea>') +
       (t.err ? '<p class="note" role="status">' + esc(t.err) + '</p>' : '') +
-      '<div class="row"><button class="btn small" data-act="trSave"' + (t.busy || !t.text.trim() ? ' disabled' : '') + ' style="width:auto">Speichern</button><button class="btn ghost small" data-act="trGen"' + (t.busy ? ' disabled' : '') + '>Neu erzeugen</button><button class="link muted" data-act="trLater">Später</button></div></div>';
+      '<div class="row"><button class="btn small" data-act="trSave"' + (t.busy || !t.text.trim() ? ' disabled' : '') + ' style="width:auto">Speichern</button>' + (NATIVE ? '' : '<button class="btn ghost small" data-act="trGen"' + (t.busy ? ' disabled' : '') + '>Neu erzeugen</button>') + '<button class="link muted" data-act="trLater">Später</button></div></div>';
   }
   // Schreibt die Wahrheit in die Spalte „Wahrheit“ der Lüge in Notion (wartet, bis die Lüge dort angelegt ist).
   function nSetTruth(lie, text) {
@@ -1468,7 +1470,7 @@ details.more b { color: var(--fg); font-weight: 600; }
     if (cur === 'why') { var w = document.getElementById('whytxt'); w.addEventListener('input', function () { DB.why = w.value; wpChanged(); }); }
     var nt = document.getElementById('newtrig');
     if (nt) { nt.value = D.newtrig || ''; nt.addEventListener('input', function () { D.newtrig = nt.value; }); }
-    var tt = document.getElementById('trtxt'); if (tt) tt.addEventListener('input', function () { if (D.tr) D.tr.text = tt.value; });
+    var tt = document.getElementById('trtxt'); if (tt) tt.addEventListener('input', function () { if (D.tr) D.tr.text = tt.value; var sv = document.querySelector('[data-act="trSave"]'); if (sv) sv.disabled = !tt.value.trim(); });
     var nl = document.getElementById('newlie');
     if (nl && (cur === 'place' || cur === 'fall')) { nl.value = D.newlie || ''; nl.addEventListener('input', function () { D.newlie = nl.value; }); }
     if (cur === 'place' || cur === 'fall') nLoadLies();
